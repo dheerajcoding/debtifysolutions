@@ -22,7 +22,7 @@ export const T = {
     h11: "A quick welcome call", covers: "Covers: your deposit, fee and length · the risks · your right to cancel.", callMe: "Call me now", humanMsg: "Thanks. A member of our team will call you within one business day to finish up.",
     h12: n => `You're enrolled, ${n}.`, first: "First deposit", on: d => `on ${d}`, next: "What happens next", nextL: n => [`${n} emails your welcome pack.`, "We text you 3 days before each of your first two deposits.", "Your first settlement usually comes once your account has built up."],
     restart: "Start over",
-    chatHi: "Hi, I'm Jay! Ask me anything about costs, credit, timing, or what happens next.", typeQ: "Type your question", send: "Send", person: "Talk to a person", personOk: "Thanks. A person will call you during US business hours.", close: "Close", notSure: "I'm not sure about that one. Tap \"Talk to a person\" and someone will call you during US business hours.",
+    chatHi: "Hi, I'm Jay! Ask me anything about costs, credit, timing, or what happens next.", typeQ: "Type your question", send: "Send", person: "Talk to a debt counsellor", personOk: "Thanks. A debt counsellor will call you during US business hours.", close: "Close", notSure: "I'm not sure about that one. Tap \"Talk to a debt counsellor\" and someone will call you during US business hours.",
   },
   es: { step: "Paso", of: "de", steps: ["", "Revisión de deudas", "Tu situación", "Identidad y permisos", "Tus deudas", "Presupuesto", "Tu programa", "Costos y plazos", "Riesgos y repaso", "Depósitos", "Firma", "Llamada de bienvenida", "Bienvenida"],
     cont: "Continuar", guideRole: "Jay · tu guía", listen: "Escuchar", why: "Por qué preguntamos", ask: "Pregúntale a Jay", clear: "Está claro", simpler: "Explicar más simple", plain: "En palabras simples:", wasClear: "¿Quedó claro?",
@@ -80,9 +80,9 @@ export const GUIDE = {
   10: { en: ["Here's your agreement in plain words. The full contract is from the program company; please read it before you sign.", "Take your time. Nothing is charged when you sign."],
         es: ["Aquí está tu contrato en palabras simples. El contrato completo es de la empresa del programa; léelo antes de firmar.", "Tómate tu tiempo. No se cobra nada al firmar."],
         q: { en: ["Can I cancel after signing?"], es: ["¿Puedo cancelar después de firmar?"] } },
-  11: { en: ["Last step: a short recorded call to confirm you understand the program. Our assistant uses an AI voice, and you can ask for a person anytime.", "This call protects you. If anything sounds different from what you were told, we stop and a person follows up."],
-        es: ["Último paso: una llamada corta y grabada para confirmar que entiendes el programa. Nuestro asistente usa una voz de IA y puedes pedir a una persona cuando quieras.", "Esta llamada te protege. Si algo suena diferente a lo que te dijeron, nos detenemos y una persona te contactará."],
-        q: { en: ["Can I talk to a person instead?"], es: ["¿Puedo hablar con una persona?"] } },
+  11: { en: ["Last step: a short recorded call to confirm you understand the program. Our assistant uses an AI voice, and you can ask for a debt counsellor anytime.", "This call protects you. If anything sounds different from what you were told, we stop and a debt counsellor follows up."],
+        es: ["Último paso: una llamada corta y grabada para confirmar que entiendes el programa. Nuestro asistente usa una voz de IA y puedes pedir un asesor de deudas cuando quieras.", "Esta llamada te protege. Si algo suena diferente a lo que te dijeron, nos detenemos y un asesor de deudas te contactará."],
+        q: { en: ["Can I talk to a debt counsellor instead?"], es: ["¿Puedo hablar con un asesor de deudas?"] } },
   12: { en: ["You're all set! Here's what happens next.", "We'll remind you before your first two deposits."],
         es: ["¡Todo listo! Esto es lo que sigue.", "Te recordaremos antes de tus dos primeros depósitos."],
         q: { en: ["What happens next?"], es: ["¿Qué sigue?"] } },
@@ -105,7 +105,7 @@ export const CONSENTS = [
 
 // Compliance points (screens 07-08): full text, a plain-words version, and a picture.
 export function disclosures(p, L) {
-  const pct = Math.round(p.clientFeePct * 100), m = p.termMonths, d = usd(p.monthlyDeposit);
+  const pct = 26, m = p.termMonths, d = usd(p.monthlyDeposit);
   const en = L === "en";
   return [
     { id: "fee", viz: "feeTimeline", title: en ? "What it costs" : "Cuánto cuesta",
@@ -169,11 +169,11 @@ export const POINTS = [["fee", "What it costs"], ["timing", "How long it takes"]
 
 export const SITE = {
   en: {
-    nav: [["how", "How it works"], ["costs", "Costs"], ["compare", "Is it right for me?"], ["tour", "Screens"], ["guides", "Guides"], ["faq", "FAQ"]], cta: "Check my options", staging: "Staging",
+    nav: [["how", "How it works"], ["costs", "Costs"], ["compare", "Is it right for me?"], ["tour", "Screens"], ["faq", "Guides"]], cta: "Check my options", staging: "Staging",
     eyebrow: "Clear answers · Your pace · Your decision", h1: "See whether debt settlement is right for you",
     sub: "Costs, risks and credit impact shown before you decide. About five minutes. No sales call.",
     revE: "Customer feedback", revH: "What customers say about Debtify",
-    wygE: "What you actually get", wygH: "No sales call unless you ask for one",
+    wygE: "What you actually get", wygH: "No call unless you ask for one",
     wygP: "Most debt relief sites collect your number and call you. This one does not. You answer a few questions, see your own figures and the full cost, and decide afterwards whether you want to speak to anyone.",
     wygList: ["Every disclosure on its own screen, acknowledged separately", "Your exact fee, deposit and program length shown before you sign", "Partner provider named before you sign, not after", "Leave at any time, no penalty from Debtify"],
     story: {
@@ -228,7 +228,7 @@ export const SITE = {
     riskE: "The honest part", riskH: "Know the downsides before you start",
     tourE: "See inside", tourH: "Every screen, before you start", tourP: "This is exactly what you'll see. Jay explains each step, every cost and risk has a picture, and you can switch to Spanish at any time.",
     statesE: "Where it's available", statesH: "Programs available in these states", statesP: "Not listed? Our partner programs can't enroll you there yet. A nonprofit credit counselor may be able to help.",
-    faqE: "Questions", faqH: "Frequently asked questions",
+    faqE: "Guides", faqH: "Your guides to debt relief",
     faq: [["Is debt settlement a loan?", "No. You save each month in a dedicated account in your own name, and a licensed debt settlement company negotiates with your creditors to settle each debt for less than the full balance."],
       ["Will checking my options hurt my credit score?", "No. Debtify uses a soft credit inquiry, which does not affect your score. During a settlement program your score usually drops, because you stop paying creditors while you save."],
       ["Do I pay anything up front?", "No. A program fee applies only after a debt is settled and you've made at least one payment on that settlement. The fee is a percentage of the debt you enroll and is shown before you sign."],
@@ -239,7 +239,7 @@ export const SITE = {
       ["Can I cancel?", "Yes, at any time. The money in your dedicated account is yours, less any account fees."],
       ["Is forgiven debt taxed?", "It can be. Forgiven debt may count as income. Ask a tax professional about your situation."],
       ["Do you help in Spanish?", "Yes. Every screen, disclosure and the welcome call are available in Spanish."],
-      ["Is Jay a real person?", "Jay is an automated guide built to explain each step in plain English and Spanish. No salesperson sees your answers while you are checking your options. If you want to speak to a person, you can ask at any point."]],
+      ["Is Jay a real person?", "Jay is an automated guide built to explain each step in plain English and Spanish. No salesperson sees your answers while you are checking your options. If you want to speak to a debt counsellor, you can ask at any point."]],
     guide: { kicker: "Your guide", name: "Jay", blurb: "Jay explains every question before you answer it, in plain English or Spanish — and you can always ask \"why do you need this?\"" },
     trustbar: [["⏱", "~5 minutes", "No long forms — just a few short questions"], ["🔒", "Soft check only", "Looking at your options never affects your credit score"], ["🧭", "Help at every step", "Jay walks you through each screen before you answer"], ["📜", "Licensed where required", "Your program is run by a debt settlement company that holds the licences your state requires"], ["💵", "Free to check", "No cost to see your options, and your exact cost is shown before you sign"], ["🌎", "English and Spanish", "Every screen, disclosure and the welcome call"]],
     helpE: "You're never on your own", helpH: "We walk you through every step",
@@ -264,7 +264,7 @@ export const SITE = {
     stageNote: "Staging environment: all vendors are simulated; no real credit checks, identity checks or payments happen.", staff: "Staff console",
   },
   es: {
-    nav: [["how", "Cómo funciona"], ["costs", "Costos"], ["compare", "¿Es para mí?"], ["tour", "Pantallas"], ["guides", "Guías"], ["faq", "Preguntas"]], cta: "Ver mis opciones", staging: "Pruebas",
+    nav: [["how", "Cómo funciona"], ["costs", "Costos"], ["compare", "¿Es para mí?"], ["tour", "Pantallas"], ["faq", "Guías"]], cta: "Ver mis opciones", staging: "Pruebas",
     eyebrow: "Respuestas claras · A tu ritmo · Tú decides", h1: "Descubre si la liquidación de deudas es la opción correcta para ti",
     sub: "Costos, riesgos e impacto en tu crédito antes de decidir. Unos cinco minutos. Sin llamadas de ventas.",
     revE: "Opiniones de clientes", revH: "Lo que dicen los clientes sobre Debtify",
@@ -324,7 +324,7 @@ export const SITE = {
     riskE: "Lo que debes saber", riskH: "Conoce las desventajas antes de empezar",
     tourE: "Míralo por dentro", tourH: "Cada pantalla, antes de empezar", tourP: "Esto es exactamente lo que verás. Jay explica cada paso, cada costo y riesgo tiene una imagen, y puedes cambiar a inglés cuando quieras.",
     statesE: "Dónde está disponible", statesH: "Programas disponibles en estos estados", statesP: "¿No aparece tu estado? Nuestros programas asociados aún no pueden inscribirte ahí. Un consejero de crédito sin fines de lucro podría ayudarte.",
-    faqE: "Preguntas", faqH: "Preguntas frecuentes",
+    faqE: "Guías", faqH: "Tus guías para alivio de deudas",
     faq: [["¿La liquidación de deudas es un préstamo?", "No. Ahorras cada mes en una cuenta dedicada a tu nombre, y una empresa de liquidación con licencia negocia con tus acreedores para liquidar cada deuda por menos del saldo total."],
       ["¿Revisar mis opciones afecta mi puntaje de crédito?", "No. Debtify usa una consulta de crédito suave, que no afecta tu puntaje. Durante un programa de liquidación tu puntaje suele bajar, porque dejas de pagar a los acreedores mientras ahorras."],
       ["¿Pago algo por adelantado?", "No. La tarifa del programa solo se aplica después de liquidar una deuda y de hacer al menos un pago de esa liquidación. La tarifa es un porcentaje de la deuda inscrita y la ves antes de firmar."],

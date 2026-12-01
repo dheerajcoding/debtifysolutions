@@ -30,8 +30,7 @@ export function Header() {
         <nav id="siteNav" aria-label="Main">
           <Link to="/#how">{a.nav.how}</Link>
           <Link to="/#security">{lang === "es" ? "Seguridad" : "Why trust us"}</Link>
-          <Link to="/guides">{lang === "es" ? "Guías" : "Guides"}</Link>
-          <Link to="/#faq">{lang === "es" ? "Preguntas" : "FAQ"}</Link>
+          <Link to="/#faq">{lang === "es" ? "Guías" : "Guides"}</Link>
         </nav>
         <div className="right">
           {BRAND.supportPhone && <a className="navlink hide-sm hdr-phone" href={`tel:${BRAND.supportPhone.replace(/[^+\d]/g, "")}`}>☎ {BRAND.supportPhone}</a>}
@@ -67,9 +66,8 @@ export function Footer() {
             <h4>{x.footExplore}</h4>
             <Link to="/#how">{a.nav.how}</Link>
             <Link to="/#security">{es ? "Seguridad" : "Why trust us"}</Link>
-            <Link to="/guides">{es ? "Guías" : "Guides"}</Link>
             <Link to="/states">{es ? "Tu estado" : "Debt relief in your state"}</Link>
-            <Link to="/#faq">{es ? "Preguntas" : "FAQ"}</Link>
+            <Link to="/#faq">{es ? "Guías" : "Guides"}</Link>
             <Link to="/apply">{a.nav.start}</Link>
           </nav>
           <nav className="foot-col" aria-label={x.footLegalH}>

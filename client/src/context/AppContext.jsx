@@ -158,6 +158,7 @@ export function AppProvider({ children }) {
     (l) => {
       if (refs.current.lang === l) return;
       setLangState(l);
+      window.gtag?.("event", "language_switch", { to_language: l });
       const cur = refs.current.lead;
       if (cur && cur.step > 0) api.patchLead(cur.leadId, { lang: l }).then((r) => { addEvents(r.events); setLead(r.lead); }).catch(() => {});
     },

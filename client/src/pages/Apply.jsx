@@ -42,7 +42,7 @@ export default function Apply() {
           <p className="flow-trust">
             <span>🔒 {lang === "es" ? "Encriptado" : "Encrypted"}</span>
             <span>💾 {lang === "es" ? "Se guarda a medida que avanzas" : "Saves as you go"}</span>
-            <span>🧭 {lang === "es" ? "Jay está a un toque de distancia" : "Jay is one tap away"}</span>
+            <span>🧭 {lang === "es" ? "Jay — tu guía automatizado" : "Jay — automated guide"}</span>
           </p>
         )}
       </div>

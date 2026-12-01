@@ -219,7 +219,7 @@ const HOME_FAQS = [
 ];
 const PAGE_META = { home: {
   title: "Debt settlement, with the downsides first",
-  description: "Check your debt settlement options online in about 5 minutes. Soft credit check, costs and risks shown up front, and no obligation. English y Español.",
+  description: "Check your debt settlement options online in about 5 minutes. Soft credit check, costs and risks shown up front, and no obligation. Available in English and Spanish.",
   alternates: { canonical: "/" }
 }, how: {
   title: "How the debt settlement enrollment process works",

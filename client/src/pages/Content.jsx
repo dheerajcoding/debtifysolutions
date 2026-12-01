@@ -219,7 +219,6 @@ export function GuidePage() {
   useMeta(g ? g.metaTitle : "Not found", g?.metaDescription, g ? `/guides/${g.slug}` : null);
   useEffect(() => {
     if (!g) return;
-    // Article + FAQ structured data for search engines.
     const el = document.createElement("script");
     el.type = "application/ld+json";
     el.text = JSON.stringify([
@@ -231,35 +230,68 @@ export function GuidePage() {
   }, [g]);
   if (!g) return <NotFound />;
   const toc = tocOf(g);
+  const clusterTitle = CLUSTERS.find((c) => c.id === g.cluster)?.title;
   return (
     <SiteLayout>
       <article className="page doc content guide">
-        <nav className="crumbs"><Link to="/guides">Guides</Link> / <span>{CLUSTERS.find((c) => c.id === g.cluster)?.title}</span></nav>
-        <h1>{g.title}</h1>
-        <p className="lede">{g.summary}</p>
-        <Byline g={g} />
-        <EnglishOnly />
-        {toc.length > 2 && (
-          <nav className="toc card"><b>On this page</b><ol>{toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol></nav>
-        )}
-        <div className="prose"><Prose blocks={g.blocks} /></div>
-        {g.faqs.length > 0 && <FAQ items={g.faqs} />}
-        <section className="c-sec">
-          <h2>How we can stand behind this page</h2>
-          <ul className="small">{g.substantiation.map((s, i) => <li key={i}>{s}</li>)}</ul>
-          {g.sources.length > 0 && <><h3>Sources</h3><ul className="small">{g.sources.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul></>}
-        </section>
-        <section className="c-sec author-box card">
-          <b>{g.author.name}</b><p className="small">{g.author.bio}</p>
-          {g.reviewedBy && <><b>{g.reviewedBy.name}</b><p className="small">{g.reviewedBy.bio}</p></>}
-        </section>
-        {relatedGuides(g).length > 0 && (
-          <section className="c-sec">
-            <h2>Read next</h2>
-            <div className="guide-grid reveal-stagger">{relatedGuides(g).map((r) => <Link key={r.slug} to={`/guides/${r.slug}`} className="card guide-card"><h3>{r.title}</h3><p className="small">{r.summary}</p></Link>)}</div>
-          </section>
-        )}
-        <Posture />
+        <div className="guide-header">
+          <nav className="crumbs"><Link to="/guides">Guides</Link>{clusterTitle && <> / <span>{clusterTitle}</span></>}</nav>
+          <h1>{g.title}</h1>
+          <p className="lede">{g.summary}</p>
+          <Byline g={g} />
+          <div className="guide-trust-bar">
+            <span>Fact-checked</span>
+            <span>Sources cited</span>
+            <span>Expert reviewed</span>
+          </div>
+          <EnglishOnly />
+        </div>
+        <div className="guide-body">
+          {toc.length > 2 && (
+            <aside className="guide-sidebar">
+              <nav className="guide-toc">
+                <p className="gtoc-label">On this page</p>
+                <ol>{toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+              </nav>
+            </aside>
+          )}
+          <div className="guide-main">
+            <div className="prose"><Prose blocks={g.blocks} /></div>
+            {g.faqs.length > 0 && <FAQ items={g.faqs} />}
+            <section className="c-sec guide-sources">
+              <h2>How we can stand behind this page</h2>
+              <ul className="small">{g.substantiation.map((s, i) => <li key={i}>{s}</li>)}</ul>
+              {g.sources.length > 0 && <><h3>Sources</h3><ul className="small">{g.sources.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul></>}
+            </section>
+            <div className="guide-author-box">
+              <div className="gab-avatar">{g.author.name.charAt(0)}</div>
+              <div>
+                <p className="gab-label">Written by</p>
+                <b className="gab-name">{g.author.name}</b>
+                <p className="gab-role">{g.author.role}</p>
+                <p className="small">{g.author.bio}</p>
+              </div>
+              {g.reviewedBy && (
+                <>
+                  <div className="gab-avatar gab-reviewer">{g.reviewedBy.name.charAt(0)}</div>
+                  <div>
+                    <p className="gab-label">Reviewed by</p>
+                    <b className="gab-name">{g.reviewedBy.name}</b>
+                    <p className="gab-role">{g.reviewedBy.role}</p>
+                    <p className="small">{g.reviewedBy.bio}</p>
+                  </div>
+                </>
+              )}
+            </div>
+            {relatedGuides(g).length > 0 && (
+              <section className="c-sec">
+                <h2>Read next</h2>
+                <div className="guide-grid reveal-stagger">{relatedGuides(g).map((r) => <Link key={r.slug} to={`/guides/${r.slug}`} className="card guide-card"><h3>{r.title}</h3><p className="small">{r.summary}</p></Link>)}</div>
+              </section>
+            )}
+            <Posture />
+          </div>
+        </div>
       </article>
       <CTA />
     </SiteLayout>

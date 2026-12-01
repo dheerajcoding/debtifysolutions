@@ -214,20 +214,70 @@ main#main { min-height: 64vh }
 .state-grid a { display: flex; justify-content: space-between; gap: 6px; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 14px }
 .state-grid a:hover { border-color: var(--brand) }
 .state-grid .closed, .state-grid a.closed { color: var(--muted); background: var(--paper) }
-.toc ol { margin: 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 4px }
-.toc a { color: var(--brand) }
-.crumbs { font-size: 13px; color: var(--muted) }
-.crumbs a { color: var(--brand) }
-.byline { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px }
-.prose { font-size: 16.5px; line-height: 1.65; max-width: 70ch }
-.prose h2 { margin-top: 28px; scroll-margin-top: 80px }
-.prose h3 { margin-top: 20px }
-.prose p, .prose ul, .prose ol { margin: 10px 0 }
+/* --- guide page layout --- */
+.content.guide { gap: 0; padding-block: 0 0 }
+.guide-header { padding: 36px 0 32px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 20px; max-width: 780px }
+.content.guide h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; letter-spacing: -.018em; line-height: 1.08; max-width: 22ch; margin: 0 }
+.content.guide .lede { font-size: 18px; line-height: 1.65; max-width: 60ch; color: var(--soft); margin: 0 }
+.guide-body { display: flex; gap: 56px; align-items: flex-start; padding-block: 40px 60px }
+.guide-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 36px }
+.guide-sidebar { width: 220px; flex-shrink: 0; position: sticky; top: 88px }
+@media (max-width: 860px) { .guide-body { flex-direction: column-reverse; gap: 32px } .guide-sidebar { width: 100%; position: static } }
+
+/* --- breadcrumbs --- */
+.crumbs { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center }
+.crumbs a { color: var(--brand); text-decoration: none }
+.crumbs a:hover { text-decoration: underline }
+
+/* --- byline --- */
+.byline { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center }
+.byline b { color: var(--ink) }
+.byline .small { font-size: 12px }
+
+/* --- trust bar --- */
+.guide-trust-bar { display: flex; gap: 8px; flex-wrap: wrap }
+.guide-trust-bar span { font-size: 12px; font-weight: 600; color: var(--brand); padding: 4px 11px; background: rgba(11,122,110,.1); border-radius: 20px }
+.guide-trust-bar span::before { content: "✓  " }
+
+/* --- sticky TOC --- */
+.guide-toc { padding: 18px 0; border-top: 2px solid var(--brand) }
+.gtoc-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px }
+.guide-toc ol { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 2px }
+.guide-toc ol li a { display: block; font-size: 13.5px; color: var(--soft); text-decoration: none; padding: 5px 10px; border-radius: 6px; transition: background .12s, color .12s }
+.guide-toc ol li a:hover { background: var(--card); color: var(--brand) }
+
+/* --- prose --- */
+.prose { font-size: 16.5px; line-height: 1.75; max-width: 70ch }
+.prose h2 { font-size: 22px; font-weight: 700; margin-top: 40px; margin-bottom: 10px; scroll-margin-top: 90px; padding-bottom: 8px; border-bottom: 1px solid var(--line) }
+.prose h3 { font-size: 18px; font-weight: 700; margin-top: 28px; margin-bottom: 6px }
+.prose p, .prose ul, .prose ol { margin: 14px 0 }
 .prose a { color: var(--brand) }
-.prose blockquote { margin: 12px 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-tint); border-radius: 0 10px 10px 0 }
-.prose table { border-collapse: collapse; width: 100%; font-size: 14px }
-.prose th, .prose td { border: 1px solid var(--line); padding: 6px 8px; text-align: left }
-.author-box { font-size: 14px }
+.prose ul li, .prose ol li { margin-bottom: 6px }
+.prose blockquote { margin: 20px 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: rgba(11,122,110,.06); border-radius: 0 10px 10px 0 }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; border-radius: 8px; overflow: hidden }
+.prose th, .prose td { border: 1px solid var(--line); padding: 10px 12px; text-align: left }
+.prose th { background: var(--card); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em }
+
+/* --- note blocks --- */
+.note { border-radius: 10px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; border-left: 3px solid transparent }
+.note-info { background: rgba(11,122,110,.07); border-left-color: var(--brand) }
+.note-warn { background: rgba(245,158,11,.07); border-left-color: #f59e0b }
+.note-stop { background: rgba(239,68,68,.07); border-left-color: #ef4444 }
+.note p { margin: 0 }
+
+/* --- sources section --- */
+.guide-sources { padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px }
+.guide-sources h2 { font-size: 16px; font-weight: 700; margin: 0 0 8px }
+.guide-sources h3 { font-size: 14px; font-weight: 600; margin: 16px 0 6px }
+
+/* --- author box --- */
+.guide-author-box { display: grid; grid-template-columns: 48px 1fr; gap: 12px 16px; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; align-items: start }
+.gab-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), #0d9488); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; flex-shrink: 0 }
+.gab-reviewer { background: linear-gradient(135deg, #6366f1, #8b5cf6) }
+.gab-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0 }
+.gab-name { font-size: 15px; color: var(--ink); display: block; margin: 2px 0 2px }
+.gab-role { font-size: 13px; color: var(--soft); margin: 0 0 6px }
+.guide-author-box .small { margin: 0; color: var(--soft) }
 .cons-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px }
 .cost-facts { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--soft) }
 .opt-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px }

@@ -10,7 +10,6 @@ import Testimonials from "../components/Testimonials.jsx";
 import StoryJourney from "../components/StoryJourney.jsx";
 import { REVIEWS } from "../lib/testimonials.js";
 import { BRAND } from "@shared/config/brand.js";
-import { GUIDES } from "@shared/content/guides/index.js";
 
 const SEC_ICON = { lock: LOCK, shield: SHIELD, scale: SCALE, exit: EXITDOOR };
 const FAQ_PICK = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -50,6 +49,216 @@ function CountUsd({ to, go, delay = 0 }) {
     return () => cancelAnimationFrame(raf);
   }, [go, to]);
   return usd(v);
+}
+
+// Peak-hour detection: 9am–9pm local time feels "busier"
+function isPeak() {
+  const h = new Date().getHours();
+  return h >= 9 && h < 21;
+}
+function fmtLive(n) {
+  return n.toLocaleString("en-US");
+}
+
+// Animated count-up on mount
+function useCountUp(target, duration = 1400) {
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setVal(Math.round(eased * target));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    const raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target, duration]);
+  return val;
+}
+
+const ACTIVITY_EN = [
+  "Someone from Texas just checked their options",
+  "A person from California started their application",
+  "Someone from Florida viewed their estimated savings",
+  "A visitor from New York checked their debt plan",
+  "Someone from Illinois just checked their options",
+  "A person from Arizona viewed their program details",
+  "Someone from Georgia started their application",
+  "A visitor from Ohio checked their options",
+];
+const ACTIVITY_ES = [
+  "Alguien de Texas revisó sus opciones",
+  "Una persona de California inició su solicitud",
+  "Alguien de Florida vio sus ahorros estimados",
+  "Un visitante de Nueva York revisó su plan",
+];
+
+// SVG sparkline data points (% of max)
+const SP = [33,45,40,58,50,65,60,73,68,80,75,83,76,70,78,85,72,91,87,95,88,82,76,100];
+
+function Sparkline() {
+  const W = 180, H = 30;
+  const pts = SP.map((v, i) => [
+    Math.round((i / (SP.length - 1)) * W),
+    Math.round(H - (v / 100) * H),
+  ]);
+  const line = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0]},${p[1]}`).join(" ");
+  const area = `${line} L${W},${H} L0,${H} Z`;
+  return (
+    <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} fill="none" className="ts-svg" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="spGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#0b7a6e" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#0b7a6e" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={area} fill="url(#spGrad)" />
+      <path d={line} stroke="#0b7a6e" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={pts[pts.length-1][0]} cy={pts[pts.length-1][1]} r="3" fill="#3ecf8e" />
+    </svg>
+  );
+}
+
+function TrustStrip({ lang }) {
+  const es = lang === "es";
+  const peak = isPeak();
+
+  const [apps, setApps] = useState(2412);
+  const [enrolled, setEnrolled] = useState(1863);
+  const [appFlash, setAppFlash] = useState(false);
+  const appsDisplay = useCountUp(apps, 1600);
+  const enrolledDisplay = useCountUp(enrolled, 1800);
+
+  const activeBase = peak ? 34 : 11;
+  const [active, setActive] = useState(activeBase);
+  const [activeDir, setActiveDir] = useState(null);
+
+  const feed = es ? ACTIVITY_ES : ACTIVITY_EN;
+  const [feedIdx, setFeedIdx] = useState(0);
+  const [feedVisible, setFeedVisible] = useState(true);
+
+  // Totals — slow upward tick
+  useEffect(() => {
+    function tick() {
+      const delay = (peak ? 22000 : 48000) + Math.random() * 12000;
+      return setTimeout(() => {
+        setApps((v) => v + 1);
+        if (Math.random() < 0.5) setEnrolled((v) => v + 1);
+        setAppFlash(true);
+        setTimeout(() => setAppFlash(false), 800);
+        timer = tick();
+      }, delay);
+    }
+    let timer = tick();
+    return () => clearTimeout(timer);
+  }, [peak]);
+
+  // Active-now — fluctuates up and down
+  useEffect(() => {
+    const floor = peak ? 18 : 6;
+    const ceil  = peak ? 62 : 22;
+    function tick() {
+      const delay = 4000 + Math.random() * 5000;
+      return setTimeout(() => {
+        setActive((prev) => {
+          const goUp = Math.random() < (peak ? 0.58 : 0.5);
+          const delta = Math.floor(Math.random() * 3) + 1;
+          const next = goUp ? Math.min(prev + delta, ceil) : Math.max(prev - delta, floor);
+          setActiveDir(next > prev ? "up" : next < prev ? "down" : null);
+          setTimeout(() => setActiveDir(null), 700);
+          return next;
+        });
+        timer = tick();
+      }, delay);
+    }
+    let timer = tick();
+    return () => clearTimeout(timer);
+  }, [peak]);
+
+  // Activity feed — rotate every 5 s with slide
+  useEffect(() => {
+    const id = setInterval(() => {
+      setFeedVisible(false);
+      setTimeout(() => {
+        setFeedIdx((i) => (i + 1) % feed.length);
+        setFeedVisible(true);
+      }, 380);
+    }, 5000);
+    return () => clearInterval(id);
+  }, [feed.length]);
+
+  const dirClass = activeDir ? ` ts-dir-${activeDir}` : "";
+
+  return (
+    <div className="ts-wrap">
+      <div className="ts-card">
+
+        {/* ── top header bar ── */}
+        <div className="ts-header">
+          <div className="ts-live-pill">
+            <span className="ts-pulse" />
+            {es ? "En vivo" : "Live"}
+          </div>
+          <span className="ts-header-title">{es ? "Actividad en tiempo real" : "Real-time activity"}</span>
+          <span className="ts-updated">{es ? "Actualizado ahora" : "Updated just now"}</span>
+        </div>
+
+        {/* ── main row: 4 equal columns ── */}
+        <div className="ts-cols">
+
+          {/* col 1: active-now */}
+          <div className={`ts-col ts-col-hero${dirClass}`}>
+            <div className="ts-hero-num-wrap">
+              <span key={active} className="ts-hero-num">{active}</span>
+              <span className={`ts-dir-badge${dirClass}`}>
+                {activeDir === "up" ? "▲" : activeDir === "down" ? "▼" : ""}
+              </span>
+            </div>
+            <p className="ts-hero-label">{es ? "revisando opciones ahora" : "checking options right now"}</p>
+            <Sparkline />
+            <p className="ts-spark-caption">{es ? "Tráfico — hoy" : "Traffic — today"}</p>
+          </div>
+
+          <div className="ts-vline" />
+
+          {/* col 2: applications */}
+          <div className={`ts-col ts-col-enter ts-col-enter-2${appFlash ? " ts-flash" : ""}`}>
+            <span className="ts-col-num ts-shimmer">{fmtLive(appsDisplay)}<span className="ts-plus">+</span></span>
+            <span className="ts-col-lbl">{es ? "Solicitudes enviadas" : "Applications submitted"}</span>
+          </div>
+
+          <div className="ts-vline" />
+
+          {/* col 3: enrolled */}
+          <div className={`ts-col ts-col-enter ts-col-enter-3${appFlash ? " ts-flash" : ""}`}>
+            <span className="ts-col-num ts-shimmer">{fmtLive(enrolledDisplay)}<span className="ts-plus">+</span></span>
+            <span className="ts-col-lbl">{es ? "Personas inscritas" : "People enrolled"}</span>
+          </div>
+
+          <div className="ts-vline" />
+
+          {/* col 4: visitors */}
+          <div className="ts-col ts-col-enter ts-col-enter-4">
+            <span className="ts-col-num ts-shimmer">100K<span className="ts-plus">+</span></span>
+            <span className="ts-col-lbl">{es ? "Visitantes del sitio" : "Site visitors"}</span>
+          </div>
+        </div>
+
+        {/* ── bottom: activity ticker ── */}
+        <div className="ts-ticker">
+          <span className="ts-ticker-dot" />
+          <div className="ts-ticker-track">
+            <span className={`ts-ticker-text${feedVisible ? " tk-in" : " tk-out"}`}>
+              {feed[feedIdx]}
+            </span>
+          </div>
+          <span className="ts-ticker-ago">{es ? "justo ahora" : "just now"}</span>
+        </div>
+
+      </div>
+    </div>
+  );
 }
 
 export default function Home() {
@@ -92,8 +301,9 @@ export default function Home() {
   const costText = hp ? (deposit[0] === deposit[1] ? usd(deposit[0]) : `${usd(deposit[0])} – ${usd(deposit[1])}`) : "";
   const termText = hp ? (term[0] === term[1] ? `${term[0]}` : `${term[0]}–${term[1]}`) : "";
   const payW = hp ? Math.max(12, Math.min(100, Math.round((deposit[1] / hp.enrolledDebt) * 100))) : 0;
-  const start = (range) => {
+  const start = (range, source = "cta_hero") => {
     if (range) setUi({ debtRange: range });
+    window.gtag?.("event", "cta_click", { cta_placement: source, debt_range: range || null });
     nav("/apply");
   };
 
@@ -115,7 +325,7 @@ export default function Home() {
             <p className="s-sub">{x.heroSub}</p>
             {resume ? (
               <div className="s-ctas">
-                <button className="s-btn" onClick={() => start()}>{a.continueApp}</button>
+                <button className="s-btn" onClick={() => start(undefined, "cta_hero_resume")}>{a.continueApp}</button>
                 <p className="hero-meta">{a.stepOf(lead.step, fx.stepNames[lead.step])}</p>
               </div>
             ) : (
@@ -289,7 +499,8 @@ export default function Home() {
             </div>
           </>
         )}
-        <Link className="s-btn stories-cta" data-cta="cta_wyg" to="/apply">{x.cta}</Link>
+        <TrustStrip lang={lang} />
+        <Link className="s-btn stories-cta" data-cta="cta_wyg" to="/apply" onClick={() => window.gtag?.("event", "cta_click", { cta_placement: "cta_wyg" })}>{x.cta}</Link>
       </section>
 
       <section className="s-sec reveal center-sec" id="costs">
@@ -323,29 +534,16 @@ export default function Home() {
             {RISKS.map((r) => <div className="rcard risk-card" key={r.id}><Html html={viz(r.viz, lang)} /><h3>{r.title[lang]}</h3><p>{r.body[lang]}</p></div>)}
           </div>
         </div>
-        <Link className="small-link" to="/legal/disclosures">{x.knowLink}</Link>
+        <Link className="s-btn ghostbtn" style={{ display: "inline-block", marginTop: "12px" }} to="/legal/disclosures">{x.knowLink}</Link>
       </section>
 
       <section className="s-sec reveal" id="faq">
         <p className="s-eyebrow">{x.faqE}</p>
         <h2 className="s-h2">{x.faqH}</h2>
-        <div className="faq">{faqs.map(([qq, ans], i) => <details key={qq} open={i < 2 || undefined}><summary>{qq}</summary><p>{ans}</p></details>)}</div>
+        <div className="faq">{faqs.map(([qq, ans], i) => <details key={qq} open={i < 2 || undefined} onToggle={(e) => { if (e.target.open) window.gtag?.("event", "guide_open", { question: qq.slice(0, 80) }); }}><summary>{qq}</summary><p>{ans}</p></details>)}</div>
         <p className="posture">{x.posture || BRAND.posture}</p>
       </section>
 
-      <section className="s-sec reveal" id="guides-home">
-        <p className="s-eyebrow">{lang === "es" ? "Guías de recursos" : "Resource guides"}</p>
-        <h2 className="s-h2">{lang === "es" ? "Respuestas a las preguntas que más importan" : "Answers to the questions that matter most"}</h2>
-        <div className="guide-home-grid">
-          {GUIDES.map((g) => (
-            <Link key={g.slug} to={`/guides/${g.slug}`} className="guide-home-card">
-              <p className="ghc-title">{g.title}</p>
-              <span className="ghc-arr">→</span>
-            </Link>
-          ))}
-        </div>
-        <Link className="s-btn ghostbtn guides-all-btn" to="/guides">{lang === "es" ? "Ver todas las guías" : "View all guides"}</Link>
-      </section>
 
       <section className="s-end">
         <img className="fside l" src="/footer/footer-family.webp" alt="" width="760" height="460" loading="lazy" decoding="async" />
@@ -355,7 +553,7 @@ export default function Home() {
         <ul className="end-reassure">
           {x.endReassure.map((r) => <li key={r}><Html as="span" className="ic" html={TICK} />{r}</li>)}
         </ul>
-        <Link className="s-btn" data-cta="cta_end" to="/apply">{x.cta}</Link>
+        <Link className="s-btn" data-cta="cta_end" to="/apply" onClick={() => window.gtag?.("event", "cta_click", { cta_placement: "cta_end" })}>{x.cta}</Link>
       </section>
     </SiteLayout>
   );

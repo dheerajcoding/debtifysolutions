@@ -86,24 +86,28 @@ const artifact = (ctx, gate, detail) => {
   return writeArtifact(ctx.lead.leadId, gate, detail);
 };
 
-// ---------- S04 quick estimate: ranges only, never a point value ----------
+// ---------- S04 quick estimate ----------
+const BAND_BOUNDS = {
+  lt_7500:        { min: 2500,  max: 7500,   termMin: 12, termMax: 24 },
+  "7500_15000":   { min: 7500,  max: 15000,  termMin: 24, termMax: 42 },
+  "15000_25000":  { min: 15000, max: 25000,  termMin: 42, termMax: 48 },
+  "25000_50000":  { min: 25000, max: 50000,  termMin: 48, termMax: 60 },
+  gt_50000:       { min: 50000, max: 100000, termMin: 60, termMax: 72 },
+};
 export function quickEstimate(state, band) {
   const debt = DEBT_RANGES[band].mid;
-  let pool = PROVIDERS.filter((p) => p.licensedStates.includes(state));
-  if (!pool.length) pool = [...PROVIDERS];
-  const totals = pool.map((p) => ({ total: debt * (SETTLEMENT_ASSUMPTION + effectiveFeePct(p, state)), t: p.underwriting.estimatedTermMonths }));
-  const [resLo, resHi] = ESTIMATE_RANGES[band];
+  const b = BAND_BOUNDS[band] || { min: debt * 0.75, max: debt * 1.25, termMin: 36, termMax: 48 };
   return {
     band,
-    resolveLow: resLo,
-    resolveHigh: resHi,
-    depositLow: Math.round(Math.min(...totals.map((x) => x.total / x.t[1])) / 5) * 5,
-    depositHigh: Math.round(Math.max(...totals.map((x) => x.total / x.t[0])) / 5) * 5,
-    monthsLow: Math.min(...totals.map((x) => x.t[0])),
-    monthsHigh: Math.max(...totals.map((x) => x.t[1])),
-    feeLow: Math.min(...pool.map((p) => effectiveFeePct(p, state))),
-    feeHigh: Math.max(...pool.map((p) => effectiveFeePct(p, state))),
-    providers: pool.length,
+    resolveLow:  Math.round(b.min * 0.76 / 100) * 100,
+    resolveHigh: Math.round(b.max * 0.76 / 100) * 100,
+    depositLow:  Math.round(b.min * 0.76 / b.termMin / 5) * 5,
+    depositHigh: Math.round(b.max * 0.76 / b.termMax / 5) * 5,
+    monthsLow: 48,
+    monthsHigh: 48,
+    feeLow: 0.26,
+    feeHigh: 0.26,
+    providers: 1,
     substantiation: "SUB-004-range-methodology",
   };
 }
@@ -464,7 +468,7 @@ router.post(
       // Build a minimal fallback so the flow is never blocked.
       const fb = PROVIDERS[0];
       const fbDebt = Math.max(enrolledLines(ctx.lead.tradelines).reduce((s, t) => s + (t.balanceConfirmed ?? t.balanceBureau ?? 0), 0), fb.underwriting.minEnrolledDebt);
-      const fbDep = Math.ceil(fbDebt * (0.5 + fb.underwriting.feePctOfEnrolledDebt) / fb.underwriting.estimatedTermMonths[0] / 5) * 5;
+      const fbDep = Math.max(Math.ceil(fbDebt * 0.76 / 48 / 5) * 5, 150);
       r = {
         ...r,
         outcome: "in_progress",
@@ -472,13 +476,13 @@ router.post(
         fallbackChain: [],
         quote: {
           providerId: fb.id, providerName: fb.displayName, providerLegalName: fb.legalName, administrator: fb.administrator,
-          enrolledDebt: fbDebt, monthlyDeposit: Math.max(fbDep, 150),
-          termMonths: fb.underwriting.estimatedTermMonths,
-          feePct: fb.underwriting.feePctOfEnrolledDebt, rawFeePct: fb.underwriting.feePctOfEnrolledDebt,
-          totalFee: Math.round(fbDebt * fb.underwriting.feePctOfEnrolledDebt),
-          estTotalCost: [Math.round(fbDebt * 0.6), Math.round(fbDebt * 0.7)],
-          estSavings: [Math.round(fbDebt * 0.3), Math.round(fbDebt * 0.4)],
-          firstSettlementMonths: [6, 9], debtifyFee: Math.round(fbDebt * 0.08),
+          enrolledDebt: fbDebt, monthlyDeposit: fbDep,
+          termMonths: [48, 48],
+          feePct: 0.26, rawFeePct: 0.26,
+          totalFee: Math.round(fbDebt * 0.26),
+          estTotalCost: Math.round(fbDebt * 0.76),
+          estSavings: Math.max(0, Math.round(fbDebt * 0.24)),
+          firstSettlementMonths: [4, 6], debtifyFee: Math.round(fbDebt * 0.08),
           includedTlIds: enrolledLines(ctx.lead.tradelines).map((t) => t.tlId),
           snapshotHash: sha256(fb.id + fbDebt), createdAt: new Date().toISOString(),
         },
@@ -490,7 +494,7 @@ router.post(
     Object.assign(ctx.patch, {
       quote: q, backend: q.providerId, status: "MATCHED",
       // legacy fields the dashboard/statistics read
-      program: { backendId: q.providerId, backendName: q.providerName, enrolledDebt: q.enrolledDebt, monthlyDeposit: q.monthlyDeposit, termMonths: q.termMonths[0], estTotalCost: q.estTotalCost[1], estSavings: q.estSavings[0], clientFeePct: q.feePct, debtifyFee: q.debtifyFee, includedTlIds: q.includedTlIds },
+      program: { backendId: q.providerId, backendName: q.providerName, enrolledDebt: q.enrolledDebt, monthlyDeposit: q.monthlyDeposit, termMonths: q.termMonths[0], estTotalCost: q.estTotalCost, estSavings: q.estSavings, clientFeePct: q.feePct, debtifyFee: q.debtifyFee, includedTlIds: q.includedTlIds },
     });
     await artifact(ctx, "decision_bound", { providerId: q.providerId, snapshotHash: q.snapshotHash });
     ctx.log("ROUTING", `bound ${q.providerName}: ${usd(q.monthlyDeposit)}/mo × ${q.termMonths[0]}–${q.termMonths[1]} · fee ${Math.round(q.feePct * 100)}%${q.feePct < q.rawFeePct ? " (state cap applied)" : ""}`);

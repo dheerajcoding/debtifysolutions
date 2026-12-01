@@ -116,7 +116,7 @@ export const F = {
 
 // Jay's short tip per screen: [what she says, why we ask], plus suggested questions.
 export const G = {
-  1: { en: ["Hi, I'm Jay — your automated guide, not a salesperson. I'll explain each question before you answer it. This takes about 5 minutes and you can stop any time. If you'd rather talk to a person, you can ask for a call at any point.", "Programs have minimum amounts and each partner company serves certain states. This tells us quickly if it's worth continuing."],
+  1: { en: ["Hi, I'm Jay — your automated guide, not a salesperson. I'll explain each question before you answer it. This takes about 5 minutes and you can stop any time. If you'd rather talk to a debt counsellor, you can ask for a call at any point.", "Programs have minimum amounts and each partner company serves certain states. This tells us quickly if it's worth continuing."],
        es: ["Hola, soy Jay — tu guía automatizado, no un vendedor. Te explicaré cada pregunta antes de que respondas. Esto toma unos 5 minutos y puedes parar cuando quieras. Si prefieres hablar con una persona, puedes pedirlo en cualquier momento.", "Los programas tienen montos mínimos y cada empresa asociada atiende ciertos estados. Así sabemos rápido si vale la pena seguir."],
        q: { en: ["What debts can I include?", "Is this a loan?"], es: ["¿Qué deudas puedo incluir?", "¿Esto es un préstamo?"] } },
   2: { en: ["Here's a rough idea. No account or password needed: your progress is saved on this device.", "We ask for your email and phone to send your plan and documents, and we verify the phone with a code."],
@@ -140,9 +140,9 @@ export const G = {
   8: { en: ["Pick a date just after you get paid. Deposits that land right after payday are the ones people keep up with.", "Take your time. Nothing is charged when you sign, and you can cancel any time."],
        es: ["Elige una fecha justo después de tu día de pago. Esos depósitos son los que la gente logra mantener.", "Tómate tu tiempo. No se cobra nada al firmar y puedes cancelar cuando quieras."],
        q: { en: ["Can I cancel after signing?", "Can I change the date later?"], es: ["¿Puedo cancelar después de firmar?", "¿Puedo cambiar la fecha después?"] } },
-  9: { en: ["Last step: a short recorded call to confirm you understand the program. It's an AI voice, and you can ask for a person any time.", "This call protects you. If anything sounds different from what you were told, we stop and a person follows up."],
-       es: ["Último paso: una llamada corta y grabada para confirmar que entiendes el programa. Es una voz de IA y puedes pedir a una persona cuando quieras.", "Esta llamada te protege. Si algo suena diferente a lo que te dijeron, nos detenemos y una persona te contactará."],
-       q: { en: ["Can I talk to a person instead?"], es: ["¿Puedo hablar con una persona?"] } },
+  9: { en: ["Last step: a short recorded call to confirm you understand the program. It's an AI voice, and you can ask for a debt counsellor any time.", "This call protects you. If anything sounds different from what you were told, we stop and a debt counsellor follows up."],
+       es: ["Último paso: una llamada corta y grabada para confirmar que entiendes el programa. Es una voz de IA y puedes pedir un asesor de deudas cuando quieras.", "Esta llamada te protege. Si algo suena diferente a lo que te dijeron, nos detenemos y un asesor de deudas te contactará."],
+       q: { en: ["Can I talk to a debt counsellor instead?"], es: ["¿Puedo hablar con un asesor de deudas?"] } },
 };
 
 // Accounts, dashboard and site chrome.
@@ -169,10 +169,10 @@ export const A = {
     enrolledH: "Your program", statusL: { ENROLLED: "Active", PAYMENT1_CLEARED: "Active", PAYMENT2_CLEARED: "Active", CLAWBACK: "Needs attention", SIGNED: "Finishing setup", CANCELLED: "Cancelled" },
     company: "Program company", monthly: "Monthly deposit", length: "Program length", months: (m) => `${m} months`, saved: "Saved so far", nextDep: "Next deposit", progress: "Program progress",
     depositsMade: (a, b) => `${a} of ${b} deposits made`,
-    debtsH: "Enrolled debts", debtStatus: { ENROLLED: "Waiting to negotiate", NEGOTIATING: "Negotiating", SETTLED: "Settled" },
-    scheduleH: "Deposit schedule", dateL: "Date", amountL: "Amount", statusCol: "Status", depStatus: { SCHEDULED: "Scheduled", CLEARED: "Cleared", FAILED: "Missed", CANCELLED: "Cancelled" }, showAll: "Show all", showLess: "Show less",
+    debtsH: "Enrolled debts", debtStatus: { ENROLLED: "Enrolled", NEGOTIATING: "Negotiating", SETTLED: "Settled" },
+    scheduleH: "Deposit schedule", dateL: "Date", amountL: "Amount", statusCol: "Status", depStatus: { SCHEDULED: "Pending", CLEARED: "Cleared", FAILED: "Missed", CANCELLED: "Cancelled" }, showAll: "Show all", showLess: "Show less",
     docsH: "Documents", agreement: "Agreement summary", consentsDoc: "Your permissions", view: "View",
-    helpH: "Need help?", helpSub: "Ask Jay a question, or ask for a person to call you during US business hours.", askJay: "Ask Jay", callMe: "Request a call", callReq: "Thanks. A person will call you during US business hours.",
+    helpH: "Need help?", helpSub: "Ask Jay a question, or ask for a debt counsellor to call you during US business hours.", askJay: "Ask Jay", callMe: "Request a call", callReq: "Thanks. A debt counsellor will call you during US business hours.",
     cancelH: "Cancel your program", cancelSub: "You can leave any time with no penalty from Debtify. Money in your dedicated account stays yours, less any account fees.",
     cancelBtn: "Cancel my program", cancelConfirm: "Yes, cancel my program", keep: "Keep my program", cancelledMsg: "Your program is cancelled. Scheduled deposits are stopped.",
     callHuman: "A member of our team will call you within one business day to finish your enrollment.",
@@ -206,10 +206,10 @@ export const A = {
     enrolledH: "Tu programa", statusL: { ENROLLED: "Activo", PAYMENT1_CLEARED: "Activo", PAYMENT2_CLEARED: "Activo", CLAWBACK: "Requiere atención", SIGNED: "Terminando configuración", CANCELLED: "Cancelado" },
     company: "Empresa del programa", monthly: "Depósito mensual", length: "Duración", months: (m) => `${m} meses`, saved: "Ahorrado hasta ahora", nextDep: "Próximo depósito", progress: "Progreso del programa",
     depositsMade: (a, b) => `${a} de ${b} depósitos hechos`,
-    debtsH: "Deudas inscritas", debtStatus: { ENROLLED: "Esperando negociación", NEGOTIATING: "En negociación", SETTLED: "Liquidada" },
-    scheduleH: "Calendario de depósitos", dateL: "Fecha", amountL: "Monto", statusCol: "Estado", depStatus: { SCHEDULED: "Programado", CLEARED: "Completado", FAILED: "No se hizo", CANCELLED: "Cancelado" }, showAll: "Ver todos", showLess: "Ver menos",
+    debtsH: "Deudas inscritas", debtStatus: { ENROLLED: "Inscrita", NEGOTIATING: "En negociación", SETTLED: "Liquidada" },
+    scheduleH: "Calendario de depósitos", dateL: "Fecha", amountL: "Monto", statusCol: "Estado", depStatus: { SCHEDULED: "Pendiente", CLEARED: "Completado", FAILED: "No se hizo", CANCELLED: "Cancelado" }, showAll: "Ver todos", showLess: "Ver menos",
     docsH: "Documentos", agreement: "Resumen del contrato", consentsDoc: "Tus permisos", view: "Ver",
-    helpH: "¿Necesitas ayuda?", helpSub: "Pregúntale a Jay, o pide que una persona te llame en horario hábil de EE. UU.", askJay: "Pregúntale a Jay", callMe: "Pedir una llamada", callReq: "Gracias. Una persona te llamará en horario hábil de EE. UU.",
+    helpH: "¿Necesitas ayuda?", helpSub: "Pregúntale a Jay, o pide que un asesor de deudas te llame en horario hábil de EE. UU.", askJay: "Pregúntale a Jay", callMe: "Pedir una llamada", callReq: "Gracias. Un asesor de deudas te llamará en horario hábil de EE. UU.",
     cancelH: "Cancelar tu programa", cancelSub: "Puedes salir cuando quieras sin penalización de Debtify. El dinero de tu cuenta dedicada sigue siendo tuyo, menos cualquier cargo de la cuenta.",
     cancelBtn: "Cancelar mi programa", cancelConfirm: "Sí, cancelar mi programa", keep: "Mantener mi programa", cancelledMsg: "Tu programa está cancelado. Los depósitos programados se detuvieron.",
     callHuman: "Una persona de nuestro equipo te llamará dentro de un día hábil para terminar tu inscripción.",

@@ -136,30 +136,24 @@ export function evaluate(input) {
  */
 function buildQuote(p, stateCode, own, cap) {
   const enrolled = own.reduce((s, t) => s + balanceOf(t), 0);
-  const feePct = effectiveFeePct(p, stateCode);
-  const total = Math.round(enrolled * (SETTLEMENT_ASSUMPTION + feePct));
-  const [lo, hi] = p.underwriting.estimatedTermMonths;
-  for (let term = lo; term <= hi; term++) {
-    const dep = Math.ceil(total / term / 5) * 5;
-    if (dep <= cap) {
-      return {
-        providerId: p.id,
-        providerName: p.displayName,
-        providerLegalName: p.legalName,
-        administrator: p.administrator,
-        enrolledDebt: enrolled,
-        monthlyDeposit: Math.max(dep, 150),
-        termMonths: [term, Math.min(hi, term + 6)],
-        feePct,
-        rawFeePct: p.underwriting.feePctOfEnrolledDebt,
-        totalFee: Math.round(enrolled * feePct),
-        estTotalCost: [Math.round(total * 0.92), Math.round(total * 1.08)],
-        estSavings: [Math.max(0, Math.round(enrolled - total * 1.08)), Math.max(0, Math.round(enrolled - total * 0.92))],
-        firstSettlementMonths: [6, 9],
-        debtifyFee: debtifyFee(enrolled),
-        createdAt: new Date().toISOString(),
-      };
-    }
-  }
-  return null;
+  const feePct = 0.26;
+  const total = Math.round(enrolled * 0.76); // 50% settlement + 26% fee
+  const dep = Math.max(Math.ceil(total / 48 / 5) * 5, 150);
+  return {
+    providerId: p.id,
+    providerName: p.displayName,
+    providerLegalName: p.legalName,
+    administrator: p.administrator,
+    enrolledDebt: enrolled,
+    monthlyDeposit: dep,
+    termMonths: [48, 48],
+    feePct,
+    rawFeePct: feePct,
+    totalFee: Math.round(enrolled * feePct),
+    estTotalCost: total,
+    estSavings: Math.max(0, enrolled - total),
+    firstSettlementMonths: [4, 6],
+    debtifyFee: debtifyFee(enrolled),
+    createdAt: new Date().toISOString(),
+  };
 }

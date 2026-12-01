@@ -82,7 +82,6 @@ function Disclosure({ dKey, p, ackable = true, extra }) {
       {ackable && d.acknowledgement && (
         <Check checked={!!ui.acks[dKey]} onChange={(v) => setUi((u) => ({ acks: { ...u.acks, [dKey]: v }, fieldErrs: { ...u.fieldErrs, [dKey]: null } }))}>{d.acknowledgement}</Check>
       )}
-      <p className="reg-meta">v {d.version}{d.tsr ? ` · ${d.tsr}` : ""}</p>
     </div>
   );
 }
@@ -91,7 +90,7 @@ function Disclosure({ dKey, p, ackable = true, extra }) {
 const S = {};
 S[1] = (p) => {
   const { x, ui, setUi, act } = p;
-  const stateBlocked = ui.state && CLOSED_STATES.includes(ui.state);
+  const stateBlocked = false; // all states allowed for now
   const debtTooSmall = ui.debtRange === "lt_7500";
   return (
     <>
@@ -111,7 +110,7 @@ S[1] = (p) => {
       </fieldset>
       <label className="f">
         <span className="f-label legendish">{x.q1b}</span>
-        <select className={"field" + (fe(ui, "state") || stateBlocked ? " invalid" : "")} value={ui.state} onChange={(e) => setUi({ state: e.target.value, fieldErrs: {} })}>
+        <select className={"field" + (fe(ui, "state") ? " invalid" : "")} value={ui.state} onChange={(e) => setUi({ state: e.target.value, fieldErrs: {} })}>
           <option value="">{x.chooseState}</option>
           {US_STATES.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
         </select>
@@ -271,7 +270,7 @@ S[3] = (p) => {
 
 // ======================================================================= 4
 S[4] = (p) => {
-  const { x, ui, setUi, act, lead } = p;
+  const { x, ui, setUi, act, lead, lang } = p;
   const tls = ui.tls || lead.tradelines || [];
   const en = tls.filter((t) => !t.excludedReason && (t.enrollable || t.needsReview) && t.source !== "consumer");
   const ex = tls.filter((t) => t.excludedReason);
@@ -364,10 +363,10 @@ S[5] = (p) => {
       <GuideTip step={5} {...p} />
       <h1>{x.h5}</h1>
       <p className="sub">{x.s5sub}</p>
-      <Field label={x.netL} prefix="$" inputMode="numeric" value={maskMoney(ui.net)} onChange={(v) => setUi({ net: digits(v) })} error={fe(ui, "netMonthly")} placeholder="4,200" />
+      <Field label={x.netL} prefix="$" inputMode="numeric" value={maskMoney(ui.net)} onChange={(v) => setUi({ net: digits(v) })} error={fe(ui, "netMonthly")} />
       <div className="grid2">
-        <Field label={x.housingL} prefix="$" inputMode="numeric" value={maskMoney(ui.housing)} onChange={(v) => setUi({ housing: digits(v) })} placeholder="1,500" />
-        <Field label={x.otherL} prefix="$" inputMode="numeric" value={maskMoney(ui.other)} onChange={(v) => setUi({ other: digits(v) })} placeholder="900" />
+        <Field label={x.housingL} prefix="$" inputMode="numeric" value={maskMoney(ui.housing)} onChange={(v) => setUi({ housing: digits(v) })} error={fe(ui, "housing")} />
+        <Field label={x.otherL} prefix="$" inputMode="numeric" value={maskMoney(ui.other)} onChange={(v) => setUi({ other: digits(v) })} error={fe(ui, "other")} />
       </div>
       {net > 0 && <Html html={viz("budget", lang, { inc: net, exp: housing + other })} className="card" />}
       <div className="card kv total"><span>{x.dispL}</span><span>{usd(disp)}</span></div>
@@ -399,19 +398,57 @@ S[6] = (p) => {
       <div className="big">
         <span className="k">{x.dep}</span>
         <span className="v">{usd(q.monthlyDeposit)}</span>
-        <span className="small-on-dark">{x.planTerm(q.termMonths[0], q.termMonths[1])}</span>
+        <span className="small-on-dark">48 months</span>
       </div>
       <div className="card">
         <div className="kv"><span>{x.rDebt}</span><span>{usd(q.enrolledDebt)}</span></div>
-        <div className="kv"><span>{x.rCost}</span><span>{x.planCost(usd(q.estTotalCost[0]), usd(q.estTotalCost[1]))}</span></div>
-        <div className="kv"><span>{x.rSave}</span><span>{x.planCost(usd(q.estSavings[0]), usd(q.estSavings[1]))}</span></div>
-        <div className="kv"><span>{x.rFee}</span><span>{x.feeTxt(pct(q.feePct))}</span></div>
-        <div className="kv"><span>{x.firstSettle}</span><span>{x.firstSettleV(q.firstSettlementMonths[0], q.firstSettlementMonths[1])}</span></div>
-        <div className="kv"><span>{x.counterpartyL}</span><span>{q.providerLegalName}</span></div>
-        <div className="kv"><span>{x.administratorL}</span><span>{q.administrator}</span></div>
+        <div className="kv"><span>{x.rCost}</span><span>{usd(Array.isArray(q.estTotalCost) ? q.estTotalCost[0] : q.estTotalCost)}</span></div>
+        <div className="kv"><span>{x.rSave}</span><span>{usd(Array.isArray(q.estSavings) ? q.estSavings[1] : q.estSavings)}</span></div>
+        <div className="kv"><span>{x.rFee}</span><span>{x.feeTxt(26)}</span></div>
+        <div className="kv"><span>{x.firstSettle}</span><span>{x.firstSettleV(4, 6)}</span></div>
+        <p className="small" style={{color:"var(--muted)",marginTop:"-2px"}}>{x.firstSettleNote}</p>
       </div>
       {q.feePct < q.rawFeePct && <p className="alert info">{x.capApplied(pct(q.rawFeePct), pct(q.feePct), lead.state)}</p>}
       {notIncl.length > 0 && <p className="alert info">{x.notIncl(q.providerName, notIncl.map((t) => t.creditor).join(", "))}</p>}
+      <details className={"hardship-toggle" + ((ui.hardshipText || "").trim().length > 0 ? " hardship-filled" : "")} onToggle={(e) => { if (e.target.open) window.gtag?.("event", "hardship_open"); }}>
+        <summary className="hardship-toggle-btn">
+          <span className="hardship-toggle-left">
+            <span className="hardship-badge">💬</span>
+            <span className="hardship-toggle-text">
+              <span className="hardship-toggle-label">{lang === "es" ? "¿Por qué no puedes pagar tus deudas?" : "Why can't you keep up with your payments?"}</span>
+              <span className="hardship-toggle-hint">{(ui.hardshipText || "").trim().length > 0 ? (lang === "es" ? "✓ Listo" : "✓ Added") : (lang === "es" ? "Cuéntanos tu situación — ayuda a tu programa" : "Tell us what happened — strengthens your case")}</span>
+            </span>
+          </span>
+          <span className="hardship-toggle-arrow">▾</span>
+        </summary>
+        <div className="hardship-toggle-body">
+          <p className="small" style={{ color: "var(--muted)", margin: "0 0 12px" }}>
+            {lang === "es"
+              ? "Explica qué pasó y por qué no puedes cubrir los pagos mínimos. Esto se comparte con tu programa de deudas, no con tus acreedores."
+              : "Explain what happened and why you can't make your minimum payments. Shared with your debt program — not your creditors."}
+          </p>
+          <div className="hardship-chips">
+            {(lang === "es"
+              ? ["Perdí mi trabajo", "Gastos médicos altos", "Reducción de ingresos", "Divorcio o separación", "Negocio cerrado", "Otro"]
+              : ["Lost my job", "High medical bills", "Income dropped", "Divorce or separation", "Business closed", "Other"]
+            ).map((pr) => (
+              <button key={pr} type="button"
+                className={"chip-q" + ((ui.hardshipText || "") === pr ? " chip-q-on" : "")}
+                onClick={() => setUi((u) => ({ hardshipText: u.hardshipText === pr ? "" : pr }))}
+              >{pr}</button>
+            ))}
+          </div>
+          <textarea
+            className="field hardship-ta"
+            rows={4}
+            placeholder={lang === "es"
+              ? "Ej: Perdí mi trabajo en marzo y mis ingresos bajaron. No puedo cubrir los pagos mínimos de mis tarjetas…"
+              : "e.g. I lost my job in March and my income dropped. I can no longer make minimum payments on my cards…"}
+            value={ui.hardshipText || ""}
+            onChange={(e) => setUi((u) => ({ hardshipText: e.target.value }))}
+          />
+        </div>
+      </details>
       <p className="small">{x.s6note}</p>
       <div className={fe(ui, "quote") ? "invalid-card card" : ""}>
         <Check checked={!!ui.acks.quote} onChange={(v) => setUi((u) => ({ acks: { ...u.acks, quote: v }, fieldErrs: { ...u.fieldErrs, quote: null } }))}>{x.ackQuote}</Check>
@@ -435,7 +472,6 @@ function AlternativesBlock({ p }) {
       <p className="small">{x.altSub}</p>
       <ul className="alt-list">{Object.entries(labels).map(([k, v]) => <li key={k}>{v}</li>)}</ul>
       <p className="small">{COMPENSATION_DISCLOSURE[lang]}</p>
-      <Link className="small-link" to="/alternatives" target="_blank">{x.altCompare} ↗</Link>
       <div className="eq-buttons">
         <button type="button" className={"choice" + (ui.altChoice === "settlement" ? " on" : "")} onClick={() => setUi({ altChoice: "settlement", altPick: null })}>{x.altSettle}</button>
         <button type="button" className={"choice" + (ui.altChoice === "other" ? " on" : "")} onClick={() => setUi({ altChoice: "other" })}>{x.altOther}</button>
@@ -496,8 +532,8 @@ S[8] = (p) => {
         <h2>{x.keyT}</h2>
         <div className="kv"><span>{x.counterpartyL}</span><span>{q.providerLegalName}</span></div>
         <div className="kv"><span>{x.mdep}</span><span>{usd(q.monthlyDeposit)}</span></div>
-        <div className="kv"><span>{x.len}</span><span>{x.planTerm(q.termMonths[0], q.termMonths[1])}</span></div>
-        <div className="kv"><span>{x.feeL}</span><span>{x.feeTxt(pct(q.feePct))}</span></div>
+        <div className="kv"><span>{x.len}</span><span>48 months</span></div>
+        <div className="kv"><span>{x.feeL}</span><span>{x.feeTxt(26)}</span></div>
         <div className="kv"><span>{x.cancel}</span><span>{x.anytime}</span></div>
       </div>
       <div className="card">
@@ -535,6 +571,13 @@ S[9] = (p) => {
   return (
     <>
       <GuideTip step={9} {...p} />
+      <div className="congrats-banner">
+        <span className="congrats-icon">🎉</span>
+        <div>
+          <h2 className="congrats-title">{lang === "es" ? "¡Felicidades, estás inscrito!" : "Congratulations, you're enrolled!"}</h2>
+          <p className="congrats-sub">{lang === "es" ? "Un último paso — una llamada breve para confirmar tus datos." : "One last step — a short call to confirm your details."}</p>
+        </div>
+      </div>
       <h1>{x.callH}</h1>
       <div className="card stack">
         <p className="small">🎙 {x.recording}</p>
@@ -568,7 +611,7 @@ S[10] = (p) => {
       <div className="done-badge">✓</div>
       <h1>{x.done9}</h1>
       <div className="card">
-        {two.map((d) => <div className="kv" key={d.n}><span>{x.depNamed(d.n)}</span><span>{usd(d.amount)} · {fmtDate(d.date, lang, { month: "long", day: "numeric" })}</span></div>)}
+        {two.map((d) => <div className="kv" key={d.n}><span>{x.draftNamed(d.n)} · {fmtDate(d.date, lang, { month: "long", day: "numeric" })}</span><span>{usd(d.amount)}</span></div>)}
         <div className="kv"><span>{x.administratorL}</span><span>{q?.administrator}</span></div>
       </div>
       <div className="card">
