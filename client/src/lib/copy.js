@@ -205,7 +205,7 @@ export const SITE = {
     qTitle: "Which debts qualify", qCan: "Can usually enroll", qCant: "Can't enroll",
     qY: ["Credit cards", "Unsecured personal loans", "Medical bills", "Collection accounts"], qN: ["Mortgages", "Car loans", "Federal student loans", "Taxes", "Child support"],
     qNote: "Most programs need at least $7,500 to $15,000 of eligible debt.",
-    howShort: ["A few questions. We find your debts for you.", "Matched with a settlement company licensed where required.", "Monthly deposit into an account in your name.", "Your partner company negotiates with each creditor."],
+    howShort: ["A few questions. We find your debts for you.", "Matched with a licensed partner company.", "Monthly deposit into an account in your name.", "Your partner company negotiates with each creditor."],
     knowE: "Know before you start", knowH: "Five things to expect from any settlement program", knowLink: "Read the full disclosures →",
     cta2: "How it works", chips: ["Soft credit check won't affect your credit score", "Check your options", "Licensed partners at your fingertips", "English and Spanish"],
     bandQ: "About how much do you owe?", bandSub: "Credit cards, personal loans and medical bills — not your mortgage or car loan.",

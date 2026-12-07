@@ -438,6 +438,8 @@ export default function Home() {
         <p className="gnote">{x.glSkip}</p>
       </section>
 
+      <div className="truststrip-early"><TrustStrip lang={lang} /></div>
+
       <section className="s-sec reveal" id="how">
         <p className="s-eyebrow">{x.howE}</p>
         <h2 className="s-h2 how-h"><span className="nw"><span className="go">{x.howGo}</span><span className="arr" aria-hidden="true">→</span></span> <span>{x.howRest}</span></h2>
@@ -500,7 +502,6 @@ export default function Home() {
             </div>
           </>
         )}
-        <TrustStrip lang={lang} />
         <Link className="s-btn stories-cta" data-cta="cta_wyg" to="/apply" onClick={() => window.gtag?.("event", "cta_click", { cta_placement: "cta_wyg" })}>{x.cta}</Link>
       </section>
 
