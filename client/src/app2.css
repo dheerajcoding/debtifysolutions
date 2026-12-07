@@ -431,7 +431,7 @@ h2.how-h { max-width: none; font-size: clamp(24px, 3.3vw, 40px); text-wrap: nowr
 .hv-float i { width: 26px; height: 26px; border-radius: 50%; background: var(--brand-tint); color: var(--brand-ink); display: grid; place-items: center; font-style: normal }
 .hv-float.c { right: 10px; top: 26px }
 .hv-float.b { right: -8px; top: 96px; animation-delay: -2.2s }
-.hv-float.a { right: 10px; top: 166px; animation-delay: -1.1s }
+.hv-float.a { right: -30px; top: 166px; animation-delay: -1.1s }
 .hv-float .crossed { position: relative }
 .hv-float .crossed::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(135deg, transparent 48%, rgba(220,38,38,0.8) 48%, rgba(220,38,38,0.8) 52%, transparent 52%) }
 @keyframes hvbob { 50% { transform: translateY(-8px) } }
@@ -439,7 +439,7 @@ h2.how-h { max-width: none; font-size: clamp(24px, 3.3vw, 40px); text-wrap: nowr
   .hv { display: flex; flex-direction: column; min-height: 0; max-width: none }
   .hv-art { width: 100%; height: 300px } .hv-art img { height: 100%; object-fit: cover; object-position: 50% 30% }
   .hv .plan { width: 92%; align-self: center; margin: -56px 0 0; position: relative; z-index: 2 }
-  .hv-float.c { top: 16px; right: 6px } .hv-float.b { top: 70px; right: 6px } .hv-float.a { top: 124px; right: 6px }
+  .hv-float.c { top: 16px; right: 6px } .hv-float.b { top: 70px; right: 6px } .hv-float.a { top: 124px; right: -20px }
 }
 @media (max-width: 560px) { .hv-float { display: none } }
 .people-strip { display: flex; align-items: center; gap: 14px; margin-top: 20px; max-width: 560px }

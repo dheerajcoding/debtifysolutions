@@ -124,57 +124,44 @@ function TrustStrip({ lang }) {
   const es = lang === "es";
   const peak = isPeak();
 
-  const [apps, setApps] = useState(2412);
-  const [enrolled, setEnrolled] = useState(1863);
+  const [apps, setApps] = useState(500);
+  const [enrolled, setEnrolled] = useState(50);
   const [appFlash, setAppFlash] = useState(false);
   const appsDisplay = useCountUp(apps, 1600);
   const enrolledDisplay = useCountUp(enrolled, 1800);
 
-  const activeBase = peak ? 34 : 11;
-  const [active, setActive] = useState(activeBase);
+  const [active, setActive] = useState(6);
   const [activeDir, setActiveDir] = useState(null);
 
   const feed = es ? ACTIVITY_ES : ACTIVITY_EN;
   const [feedIdx, setFeedIdx] = useState(0);
   const [feedVisible, setFeedVisible] = useState(true);
 
-  // Totals — slow upward tick
+  // Totals — 10 applications per hour (1 every 360 s); enrolled stays at ~10% of apps
   useEffect(() => {
-    function tick() {
-      const delay = (peak ? 22000 : 48000) + Math.random() * 12000;
-      return setTimeout(() => {
-        setApps((v) => v + 1);
-        if (Math.random() < 0.5) setEnrolled((v) => v + 1);
-        setAppFlash(true);
-        setTimeout(() => setAppFlash(false), 800);
-        timer = tick();
-      }, delay);
-    }
-    let timer = tick();
-    return () => clearTimeout(timer);
-  }, [peak]);
+    let count = 0;
+    const id = setInterval(() => {
+      count++;
+      setApps((v) => v + 1);
+      setAppFlash(true);
+      setTimeout(() => setAppFlash(false), 800);
+      if (count % 10 === 0) setEnrolled((v) => v + 1);
+    }, 360000);
+    return () => clearInterval(id);
+  }, []);
 
   // Active-now — fluctuates up and down
   useEffect(() => {
-    const floor = peak ? 18 : 6;
-    const ceil  = peak ? 62 : 22;
-    function tick() {
-      const delay = 4000 + Math.random() * 5000;
-      return setTimeout(() => {
-        setActive((prev) => {
-          const goUp = Math.random() < (peak ? 0.58 : 0.5);
-          const delta = Math.floor(Math.random() * 3) + 1;
-          const next = goUp ? Math.min(prev + delta, ceil) : Math.max(prev - delta, floor);
-          setActiveDir(next > prev ? "up" : next < prev ? "down" : null);
-          setTimeout(() => setActiveDir(null), 700);
-          return next;
-        });
-        timer = tick();
-      }, delay);
-    }
-    let timer = tick();
-    return () => clearTimeout(timer);
-  }, [peak]);
+    const id = setInterval(() => {
+      setActive((prev) => {
+        const next = Math.floor(Math.random() * 8) + 2; // 2–9
+        setActiveDir(next > prev ? "up" : next < prev ? "down" : null);
+        setTimeout(() => setActiveDir(null), 700);
+        return next;
+      });
+    }, 30000);
+    return () => clearInterval(id);
+  }, []);
 
   // Activity feed — rotate every 5 s with slide
   useEffect(() => {
@@ -233,7 +220,7 @@ function TrustStrip({ lang }) {
           {/* col 3: enrolled */}
           <div className={`ts-col ts-col-enter ts-col-enter-3${appFlash ? " ts-flash" : ""}`}>
             <span className="ts-col-num ts-shimmer">{fmtLive(enrolledDisplay)}<span className="ts-plus">+</span></span>
-            <span className="ts-col-lbl">{es ? "Personas inscritas" : "People enrolled"}</span>
+            <span className="ts-col-lbl">{es ? "Personas en camino a la libertad financiera" : "People on the path to financial freedom"}</span>
           </div>
 
           <div className="ts-vline" />
@@ -241,7 +228,7 @@ function TrustStrip({ lang }) {
           {/* col 4: visitors */}
           <div className="ts-col ts-col-enter ts-col-enter-4">
             <span className="ts-col-num ts-shimmer">100K<span className="ts-plus">+</span></span>
-            <span className="ts-col-lbl">{es ? "Visitantes del sitio" : "Site visitors"}</span>
+            <span className="ts-col-lbl">{es ? "Visitas al sitio" : "Site visits"}</span>
           </div>
         </div>
 
@@ -438,8 +425,6 @@ export default function Home() {
         <p className="gnote">{x.glSkip}</p>
       </section>
 
-      <div className="truststrip-early"><TrustStrip lang={lang} /></div>
-
       <section className="s-sec reveal" id="how">
         <p className="s-eyebrow">{x.howE}</p>
         <h2 className="s-h2 how-h"><span className="nw"><span className="go">{x.howGo}</span><span className="arr" aria-hidden="true">→</span></span> <span>{x.howRest}</span></h2>
@@ -538,6 +523,8 @@ export default function Home() {
         </div>
         <Link className="s-btn ghostbtn" style={{ display: "inline-block", marginTop: "12px" }} to="/legal/disclosures">{x.knowLink}</Link>
       </section>
+
+      <div className="truststrip-early"><TrustStrip lang={lang} /></div>
 
       <section className="s-sec reveal" id="faq">
         <p className="s-eyebrow">{x.faqE}</p>
