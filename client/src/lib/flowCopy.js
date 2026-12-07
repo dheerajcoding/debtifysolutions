@@ -116,8 +116,8 @@ export const F = {
 
 // Jay's short tip per screen: [what she says, why we ask], plus suggested questions.
 export const G = {
-  1: { en: ["Hi, I'm Jay automated guide — not a salesperson. I'll explain each question before you answer it. This takes about 5 minutes and you can stop any time. If you'd rather talk to a debt counsellor, you can ask for a call at any point.", "Programs have minimum amounts and each partner company serves certain states. This tells us quickly if it's worth continuing."],
-       es: ["Hola, soy Jay automated guide — no un vendedor. Te explicaré cada pregunta antes de que respondas. Esto toma unos 5 minutos y puedes parar cuando quieras. Si prefieres hablar con una persona, puedes pedirlo en cualquier momento.", "Los programas tienen montos mínimos y cada empresa asociada atiende ciertos estados. Así sabemos rápido si vale la pena seguir."],
+  1: { en: ["Hi, I'm your automated guide — not a salesperson. I'll explain each question before you answer it. This takes about 5 minutes and you can stop any time. If you'd rather talk to a debt counsellor, you can ask for a call at any point.", "Programs have minimum amounts and each partner company serves certain states. This tells us quickly if it's worth continuing."],
+       es: ["Hola, soy your automated guide — no un vendedor. Te explicaré cada pregunta antes de que respondas. Esto toma unos 5 minutos y puedes parar cuando quieras. Si prefieres hablar con una persona, puedes pedirlo en cualquier momento.", "Los programas tienen montos mínimos y cada empresa asociada atiende ciertos estados. Así sabemos rápido si vale la pena seguir."],
        q: { en: ["What debts can I include?", "Is this a loan?"], es: ["¿Qué deudas puedo incluir?", "¿Esto es un préstamo?"] } },
   2: { en: ["Here's a rough idea. No account or password needed: your progress is saved on this device.", "We ask for your email and phone to send your plan and documents, and we verify the phone with a code."],
        es: ["Aquí tienes una idea general. No necesitas cuenta ni contraseña: tu progreso se guarda en este dispositivo.", "Pedimos tu correo y teléfono para que puedas volver después y para enviarte tus documentos."],
@@ -172,7 +172,7 @@ export const A = {
     debtsH: "Enrolled debts", debtStatus: { ENROLLED: "Enrolled", NEGOTIATING: "Negotiating", SETTLED: "Settled" },
     scheduleH: "Deposit schedule", dateL: "Date", amountL: "Amount", statusCol: "Status", depStatus: { SCHEDULED: "Pending", CLEARED: "Cleared", FAILED: "Missed", CANCELLED: "Cancelled" }, showAll: "Show all", showLess: "Show less",
     docsH: "Documents", agreement: "Agreement summary", consentsDoc: "Your permissions", view: "View",
-    helpH: "Need help?", helpSub: "Ask Jay automated guide a question, or ask for a debt counsellor to call you during US business hours.", askJay: "Ask Jay automated guide", callMe: "Request a call", callReq: "Thanks. A debt counsellor will call you during US business hours.",
+    helpH: "Need help?", helpSub: "Ask your automated guide a question, or ask for a debt counsellor to call you during US business hours.", askJay: "Ask Jay", callMe: "Request a call", callReq: "Thanks. A debt counsellor will call you during US business hours.",
     cancelH: "Cancel your program", cancelSub: "You can leave any time with no penalty from Debtify. Money in your dedicated account stays yours, less any account fees.",
     cancelBtn: "Cancel my program", cancelConfirm: "Yes, cancel my program", keep: "Keep my program", cancelledMsg: "Your program is cancelled. Scheduled deposits are stopped.",
     callHuman: "A member of our team will call you within one business day to finish your enrollment.",
@@ -209,7 +209,7 @@ export const A = {
     debtsH: "Deudas inscritas", debtStatus: { ENROLLED: "Inscrita", NEGOTIATING: "En negociación", SETTLED: "Liquidada" },
     scheduleH: "Calendario de depósitos", dateL: "Fecha", amountL: "Monto", statusCol: "Estado", depStatus: { SCHEDULED: "Pendiente", CLEARED: "Completado", FAILED: "No se hizo", CANCELLED: "Cancelado" }, showAll: "Ver todos", showLess: "Ver menos",
     docsH: "Documentos", agreement: "Resumen del contrato", consentsDoc: "Tus permisos", view: "Ver",
-    helpH: "¿Necesitas ayuda?", helpSub: "Pregúntale a Jay automated guide, o pide que un asesor de deudas te llame en horario hábil de EE. UU.", askJay: "Pregúntale a Jay automated guide", callMe: "Pedir una llamada", callReq: "Gracias. Un asesor de deudas te llamará en horario hábil de EE. UU.",
+    helpH: "¿Necesitas ayuda?", helpSub: "Pregúntale a your automated guide, o pide que un asesor de deudas te llame en horario hábil de EE. UU.", askJay: "Pregúntale a Jay", callMe: "Pedir una llamada", callReq: "Gracias. Un asesor de deudas te llamará en horario hábil de EE. UU.",
     cancelH: "Cancelar tu programa", cancelSub: "Puedes salir cuando quieras sin penalización de Debtify. El dinero de tu cuenta dedicada sigue siendo tuyo, menos cualquier cargo de la cuenta.",
     cancelBtn: "Cancelar mi programa", cancelConfirm: "Sí, cancelar mi programa", keep: "Mantener mi programa", cancelledMsg: "Tu programa está cancelado. Los depósitos programados se detuvieron.",
     callHuman: "Una persona de nuestro equipo te llamará dentro de un día hábil para terminar tu inscripción.",
