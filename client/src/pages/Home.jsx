@@ -352,8 +352,9 @@ export default function Home() {
           </div>
           <div className="hv">
             <div className="hv-art"><img src="/hero/hero-couple.webp" alt="" width="900" height="1100" fetchPriority="high" decoding="async" /></div>
-            <span className="hv-float c"><i>☎</i>{x.f3}</span>
+            <span className="hv-float c"><i className="crossed">☎</i>{x.f3}</span>
             <span className="hv-float b"><i>✓</i>{x.f1}</span>
+            <span className="hv-float a"><i>📞</i>{x.f2}</span>
           <div className={"plan" + (hp ? "" : " plan-wait")} aria-busy={!hp}>
             {!hp && <><span className="sk w40" /><span className="sk w100" /><span className="sk w100" /><span className="sk box" /></>}
             {hp && (
