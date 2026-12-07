@@ -468,7 +468,7 @@ router.post(
       // Build a minimal fallback so the flow is never blocked.
       const fb = PROVIDERS[0];
       const fbDebt = Math.max(enrolledLines(ctx.lead.tradelines).reduce((s, t) => s + (t.balanceConfirmed ?? t.balanceBureau ?? 0), 0), fb.underwriting.minEnrolledDebt);
-      const fbDep = Math.max(Math.ceil(fbDebt * 0.76 / 48 / 5) * 5, 150);
+      const fbDep = Math.max(Math.round(fbDebt * 0.76 / 48), 150);
       r = {
         ...r,
         outcome: "in_progress",

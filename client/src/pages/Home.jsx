@@ -358,8 +358,8 @@ export default function Home() {
             {!hp && <><span className="sk w40" /><span className="sk w100" /><span className="sk w100" /><span className="sk box" /></>}
             {hp && (
               <>
-                <div className="plan-top"><span className="plan-tag">{ap.planTag}</span><span>{ap.planWhere}</span></div>
-                <div className="plan-bars">
+                <div className="plan-top"><span className="plan-tag">{ap.planTag}</span></div>
+<div className="plan-bars">
                   <div className="pbar">
                     <span>{ap.owe}</span>
                     <div className="track"><div className="fill owe" style={{ width: "100%" }}>{usd(hp.enrolledDebt)}</div></div>

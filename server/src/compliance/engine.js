@@ -138,7 +138,7 @@ function buildQuote(p, stateCode, own, cap) {
   const enrolled = own.reduce((s, t) => s + balanceOf(t), 0);
   const feePct = 0.26;
   const total = Math.round(enrolled * 0.76); // 50% settlement + 26% fee
-  const dep = Math.max(Math.ceil(total / 48 / 5) * 5, 150);
+  const dep = Math.max(Math.round(total / 48), 150);
   return {
     providerId: p.id,
     providerName: p.displayName,
