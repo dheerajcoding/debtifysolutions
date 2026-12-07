@@ -16,7 +16,7 @@ const FAQ_PICK = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const PHOTOS = ["cris", "martin", "marina", "hellen", "romario", "marrie"];
 // Amounts mirror the server's sample tradelines that make up the $23,570 example plan.
 const BILLS = [6240, 4815, 3190, 2420, 4720, 2185];
-const BILL_COLORS = ["#5C7377", "#B3261E", "#F2A93B", "#0B7A6E", "#3CC2AE", "#8F5F00"];
+const BILL_COLORS = ["#5C7377", "#4A6E8A", "#F2A93B", "#0B7A6E", "#3CC2AE", "#8F5F00"];
 const TICK = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" class="v-g"/><path d="M6 10l3 3 5-6" stroke="var(--on-accent)" stroke-width="2" fill="none"/></svg>';
 
 // True once the element has scrolled into view (or straight away without IntersectionObserver / with reduced motion).
