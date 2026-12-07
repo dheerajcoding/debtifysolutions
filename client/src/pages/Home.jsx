@@ -212,7 +212,7 @@ function TrustStrip({ lang }) {
           {/* col 2: applications */}
           <div className={`ts-col ts-col-enter ts-col-enter-2${appFlash ? " ts-flash" : ""}`}>
             <span className="ts-col-num ts-shimmer">{fmtLive(appsDisplay)}<span className="ts-plus">+</span></span>
-            <span className="ts-col-lbl">{es ? "Solicitudes enviadas" : "Applications submitted"}</span>
+            <span className="ts-col-lbl">{es ? "Opciones revisadas" : "Options checked"}</span>
           </div>
 
           <div className="ts-vline" />
@@ -220,7 +220,7 @@ function TrustStrip({ lang }) {
           {/* col 3: enrolled */}
           <div className={`ts-col ts-col-enter ts-col-enter-3${appFlash ? " ts-flash" : ""}`}>
             <span className="ts-col-num ts-shimmer">{fmtLive(enrolledDisplay)}<span className="ts-plus">+</span></span>
-            <span className="ts-col-lbl">{es ? "Personas en camino a la libertad financiera" : "People on the path to financial freedom"}</span>
+            <span className="ts-col-lbl">{es ? "Personas en camino a la libertad financiera" : "People started"}</span>
           </div>
 
           <div className="ts-vline" />
