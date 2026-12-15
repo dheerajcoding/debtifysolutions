@@ -383,13 +383,9 @@ td.r, th.r { text-align: right }
 .risk4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 10px }
 @media (max-width: 900px) { .risk4 { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 360px) { .risk4 { grid-template-columns: minmax(0, 1fr) } }
-.risk-set { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 10px }
-.risk-set .rcard { padding: 14px; gap: 6px }
-.risk-set .rcard h3 { font-size: 14px }
-.risk-set .rcard p { font-size: 12.5px }
-.risk-set .viz { display: none }
-@media (max-width: 900px) { .risk-set { grid-template-columns: repeat(2, minmax(0, 1fr)) } .risk-set .viz { display: block } .risk-set .rcard { padding: 16px; gap: 8px } .risk-set .rcard h3 { font-size: 16px } .risk-set .rcard p { font-size: 14px } }
-@media (max-width: 360px) { .risk-set { grid-template-columns: minmax(0, 1fr) } }
+.risk-set { display: flex; flex-wrap: nowrap; gap: 12px; margin-top: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px }
+.risk-set .rcard { flex: 0 0 220px; scroll-snap-align: start }
+.risk-set .viz { max-width: 100%; height: 60px }
 .rcard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px }
 .rcard h3 { margin: 0; font-size: 16px } .rcard p { color: var(--soft); font-size: 14px }
 .tour { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 2px 18px; margin-top: 8px }
