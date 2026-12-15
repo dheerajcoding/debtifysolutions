@@ -397,7 +397,7 @@ export function LegalDisclosures() {
         <h1>{m.title}</h1>
         <p className="lede">{m.description}</p>
         <Posture />
-        <p className="small">These are the five things you'll be asked to read and acknowledge before you can join a program — one at a time, each on its own screen. The wording below is exactly what you'll see. Nothing here is a summary.</p>
+        <p className="small">{lang === "es" ? "Estas son las cinco cosas que deberás leer y reconocer antes de unirte a un programa — una a la vez, cada una en su propia pantalla. El texto de abajo es exactamente lo que verás. Esto no es un resumen." : "These are the five things you'll be asked to read and acknowledge before you can join a program — one at a time, each on its own screen. The wording below is exactly what you'll see. Nothing here is a summary."}</p>
         {Object.values(DISCLOSURES).map((d) => {
           const t = lang === "es" ? { ...d, ...DISCLOSURES_ES[d.key] } : d;
           return (
@@ -405,12 +405,12 @@ export function LegalDisclosures() {
               <h2>{t.title}</h2>
               {t.body.map((b, i) => <p key={i}>{b}</p>)}
               {t.acknowledgement && <p className="small"><b>{lang === "es" ? "Confirmas:" : "You confirm:"}</b> {t.acknowledgement}</p>}
-              <p className="reg-meta">Version {d.version}{d.tsr ? ` · ${d.tsr}` : ""}{d.key === "credit_impact" ? " · confirmed by a comprehension check, not a checkbox" : ""}</p>
+              <p className="reg-meta">Version {d.version}{d.tsr ? ` · ${d.tsr}` : ""}{d.key === "credit_impact" ? (lang === "es" ? " · confirmado por una verificación de comprensión, no una casilla" : " · confirmed by a comprehension check, not a checkbox") : ""}</p>
             </section>
           );
         })}
-        <p className="small">The text above is drawn from the same source the enrollment screens use, so the public page and the screens can't drift apart. Each version is recorded with a fingerprint, and that fingerprint is stored alongside your acknowledgement — so there's a permanent record of exactly which wording you were shown, and when.</p>
-        <p className="small">Questions about any of this? <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a></p>
+        <p className="small">{lang === "es" ? "El texto anterior proviene de la misma fuente que usan las pantallas de inscripción, así que la página pública y las pantallas no pueden diferir. Cada versión se registra con una huella digital que se almacena junto con tu reconocimiento — quedando un registro permanente del texto exacto que se te mostró y cuándo." : "The text above is drawn from the same source the enrollment screens use, so the public page and the screens can't drift apart. Each version is recorded with a fingerprint, and that fingerprint is stored alongside your acknowledgement — so there's a permanent record of exactly which wording you were shown, and when."}</p>
+        <p className="small">{lang === "es" ? "¿Preguntas?" : "Questions about any of this?"} <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a></p>
         <section className="c-sec">
           <h2>{lang === "es" ? "Permisos que te pedimos" : "Permissions we ask for"}</h2>
           {CONSENTS.map((c) => {

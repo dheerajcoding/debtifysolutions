@@ -23,19 +23,16 @@ export const DISCLOSURES_ES = {
   advance_fee: {
     title: "No pagas nada hasta que se liquide una deuda",
     body: [
-      "No se cobra ninguna tarifa hasta que pasen estas tres cosas:",
-      "1. Una de tus deudas se haya liquidado",
-      "2. Hayas aceptado esa liquidación",
-      "3. Hayas hecho un pago de esa liquidación",
-      "El dinero que depositas cada mes es tuyo, está en tu propia cuenta y se usa para pagar las liquidaciones. No es un pago para nosotros.",
+      "Solo se cobra una tarifa cuando se ha liquidado una deuda, aceptaste esa liquidación y realizaste un pago — por cada deuda cuando se liquida, nunca todo a la vez.",
+      "Tu depósito mensual es tuyo. Está en tu propia cuenta y financia las liquidaciones. No es un pago para nosotros.",
     ],
-    acknowledgement: "Entiendo que no pago ninguna tarifa hasta que se liquide una deuda y haya hecho un pago.",
+    acknowledgement: "Entiendo que no pago ninguna tarifa hasta que una deuda que acepté liquidar haya sido liquidada y haya realizado un pago.",
   },
   dedicated_account: {
     title: "El dinero sigue siendo tuyo",
     body: [
-      "Tu cuenta dedicada se abre a tu nombre en un banco asegurado por la FDIC y la maneja un administrador independiente que no es de Debtify ni tiene relación financiera con Debtify.",
-      "Quién es dueño del dinero: tú. Puedes retirarlo cuando quieras. Puedes salir del programa en cualquier momento sin penalización y te devuelven tu saldo.",
+      "Tu cuenta dedicada se abre a tu nombre en un banco asegurado por la FDIC y la maneja un administrador independiente — uno que no es propiedad, no está afiliado ni recibe honorarios por referidos de la empresa que administra tu programa ni de Debtify.",
+      "Tú eres dueño del dinero, incluidos los intereses que genera. Puedes retirarlo cuando quieras. Puedes salir del programa en cualquier momento sin penalización, y tu saldo te será devuelto, excepto las tarifas ya cobradas correctamente por deudas que se liquidaron.",
     ],
     acknowledgement: "Entiendo que la cuenta es mía, que yo la controlo y que puedo salir cuando quiera sin penalización.",
   },
