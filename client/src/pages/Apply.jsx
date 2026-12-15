@@ -41,7 +41,7 @@ export default function Apply() {
         {step < 10 && (
           <p className="flow-trust">
             <span>🔒 {lang === "es" ? "Encriptado" : "Encrypted"}</span>
-            <span>💾 {lang === "es" ? "Se guarda a medida que avanzas" : "Saves as you go"}</span>
+            <span>💾 {lang === "es" ? "Se guarda a medida que avanzas" : "Save as you go"}</span>
             <span>🧭 {lang === "es" ? "Jay — tu guía automatizado" : "Jay — automated guide"}</span>
           </p>
         )}
