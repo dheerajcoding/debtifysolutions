@@ -799,19 +799,12 @@ footer.s-foot .foot-col a.foot-more { margin-top: 2px; font-weight: 700; color: 
 .jstory.enh .jstage.prev .jstage-copy > * { opacity: 1; transform: none; transition: none }
 .jstory.enh .jctas { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 16px }
 
-/* Mobile/tablet: side-by-side layout matching desktop */
+/* Mobile/tablet: hide the illustrative-example box so the CTA always fits */
 @media (max-width: 900px) {
   .jstory.enh .jdebt { display: none }
-  .jstory.enh .jstory-pin { height: clamp(260px, 56vw, 480px) }
-  .jstory.enh .jstage { grid-template-columns: 58fr 42fr; grid-template-rows: unset }
-  .jstory.enh .jstage-media::after { background: linear-gradient(90deg, transparent 48%, var(--deep) 100%), linear-gradient(0deg, rgba(0,0,0,.42), transparent 38%) }
-  .jstory.enh .jstage-copy { justify-content: center; padding: 12px 14px 14px 10px; overflow-y: unset }
-  .jstory.enh .jstage-copy h3 { font-size: clamp(14px, 3.5vw, 24px); margin: 6px 0 6px }
-  .jstory.enh .jp { font-size: clamp(11px, 2.2vw, 14px); -webkit-line-clamp: 3 }
-  .jstory.enh .jk { font-size: 10px }
-  .jstory.enh .jb { font-size: clamp(10px, 2vw, 13px) }
-  .jstory.enh .jbtn { font-size: 12px; padding: 10px 14px }
-  .jstory.enh .jctas { margin-top: 8px; gap: 4px }
+  .jstory.enh .jb { display: none }
+  .jstory.enh .jstage-copy { overflow: hidden }
+  .jstory.enh .jp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
 }
 
 /* Desktop: side-by-side image + text layout */
