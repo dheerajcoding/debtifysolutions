@@ -9,14 +9,16 @@ const MAIL = <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a>;
 // Drafted 15 December 2026. Bracketed items are decisions for US counsel — not gaps in drafting.
 const UPDATED = "December 2026";
 
-function Doc({ title, children }) {
-  useEffect(() => { document.title = `${title} · Debtify`; }, [title]);
+function Doc({ title, titleEs, children }) {
   const { lang } = useApp();
+  const es = lang === "es";
+  const displayTitle = es && titleEs ? titleEs : title;
+  useEffect(() => { document.title = `${displayTitle} · Debtify`; }, [displayTitle]);
   return (
     <SiteLayout>
       <article className="page doc legal">
-        <h1>{title}</h1>
-        <p className="small">Last updated {UPDATED}{lang === "es" ? " · La versión en español estará disponible pronto." : ""}</p>
+        <h1>{displayTitle}</h1>
+        <p className="small">{es ? `Última actualización: ${UPDATED}` : `Last updated ${UPDATED}`}</p>
         {children}
       </article>
     </SiteLayout>
@@ -24,6 +26,117 @@ function Doc({ title, children }) {
 }
 
 export function Privacy() {
+  const { lang } = useApp();
+  const es = lang === "es";
+  if (es) return (
+    <Doc title="Privacy Policy" titleEs="Política de Privacidad">
+      <h2>1. Quiénes somos</h2>
+      <p>Debtify, Inc. ("Debtify", "nosotros"), 311 F St, Suite 105, Chula Vista, CA 91910. Somos una plataforma tecnológica. Te ayudamos a verificar si calificas para, e inscribirte en, programas de liquidación de deudas administrados por empresas asociadas con licencia. No somos un proveedor de liquidación de deudas, prestamista, bufete de abogados ni organización de reparación de crédito, y no negociamos con acreedores. Si te inscribes, tu programa lo administra una empresa asociada que contrata contigo directamente, y esa empresa tiene su propia política de privacidad. Esta política cubre lo que Debtify hace con tu información.</p>
+
+      <h2>2. La versión corta</h2>
+      <ul>
+        <li>Puedes revisar tus opciones sin dar tu nombre. Primero te hacemos tres preguntas.</li>
+        <li>Realizamos una consulta suave de crédito, que no afecta tu puntaje.</li>
+        <li>Pedimos los últimos cuatro dígitos de tu número de Seguro Social. Nunca guardamos el número completo.</li>
+        <li>Compartimos tu solicitud solo con la empresa asociada que elijas para inscribirte.</li>
+        <li>Solo la compartimos con otros si das un permiso separado y opcional — y ese permiso nunca es obligatorio.</li>
+        <li>Nuestro personal y proveedores de servicios están en Estados Unidos e [India].</li>
+        <li>Puedes ver, corregir, descargar o eliminar tu información escribiéndonos.</li>
+      </ul>
+
+      <h2>3. Qué recopilamos</h2>
+      <ul>
+        <li><b>Antes de identificarte:</b> tu estado, deuda aproximada y situación de pago — para decirte rápidamente si hay un programa disponible donde vives.</li>
+        <li><b>Datos de contacto:</b> nombre, correo electrónico, número de celular — para guardar tu progreso y contactarte sobre tu solicitud.</li>
+        <li><b>Datos de la solicitud:</b> fecha de nacimiento, dirección, ingresos y gastos, las deudas que nos indicas — para conectarte con un programa y calcular un depósito que puedas mantener.</li>
+        <li><b>Identificadores:</b> los últimos cuatro dígitos de tu número de Seguro Social — usados una vez para relacionarte con el expediente de crédito correcto. El número completo nunca se recopila ni almacena.</li>
+        <li><b>Información crediticia:</b> las cuentas y saldos que devuelve la consulta suave que autorizas — para tener una imagen precisa de lo que podría inscribirse.</li>
+        <li><b>Información bancaria:</b> si eliges vincular tu banco, información de depósito y saldo de solo lectura — para verificar ingresos y establecer un depósito que puedas mantener. Nunca vemos tu contraseña bancaria y no podemos mover dinero.</li>
+        <li><b>Permisos:</b> un registro de cada permiso que diste o rechazaste, el texto exacto mostrado, la fecha, hora, tu dirección IP y navegador — para que haya un registro permanente de lo que aceptaste.</li>
+        <li><b>Grabaciones de llamadas:</b> la llamada de bienvenida grabada y una transcripción escrita — para confirmar que entendiste lo que firmaste.</li>
+        <li><b>Datos de uso:</b> páginas vistas, pasos completados, información del dispositivo y navegador — para identificar dónde el proceso es confuso y mejorarlo.</li>
+      </ul>
+
+      <h2>4. Dónde se maneja tu información</h2>
+      <p>Debtify opera desde Estados Unidos e [India]. Tu información puede ser accedida y procesada por nuestro personal y proveedores de servicios en ambos países. Dondequiera que se maneje, está cubierta por contratos que exigen que se use solo bajo nuestras instrucciones y se proteja conforme a los estándares de la sección 11.</p>
+
+      <h2>5. Cómo la usamos</h2>
+      <ul>
+        <li>Para verificar si calificas y conectarte con un programa asociado.</li>
+        <li>Para obtener tu informe crediticio del consumidor, con tu permiso escrito, y evaluarlo.</li>
+        <li>Para verificar tu identidad y protegerte contra fraudes.</li>
+        <li>Para preparar tu estimación y los documentos que firmarías.</li>
+        <li>Para enviar tu solicitud a la empresa asociada que elijas.</li>
+        <li>Para enviarte correos sobre tu solicitud, y recordatorios de depósito por llamada o mensaje si das tu permiso.</li>
+        <li>Para grabar y revisar la llamada de bienvenida.</li>
+        <li>Para mejorar el servicio y cumplir con nuestras obligaciones legales.</li>
+      </ul>
+      <p>No usamos tu información para tomar decisiones automatizadas con efectos legales sin que una persona pueda revisarlas. Nuestro proceso de asignación usa reglas que podemos explicar; si eres rechazado, puedes preguntarnos por qué.</p>
+
+      <h2>6. Con quién la compartimos</h2>
+      <ul>
+        <li><b>La empresa asociada que elijas:</b> tu solicitud, deudas confirmadas, cifras de asequibilidad y documentos firmados — cuando decides inscribirte. Se nombra en pantalla antes de que firmes.</li>
+        <li><b>Proveedores de servicios que actúan por nosotros</b> — verificación de identidad, proveedor de crédito, verificación bancaria, firma electrónica, telefonía y transcripción — solo lo que cada uno necesita, bajo contrato y solo bajo nuestras instrucciones.</li>
+        <li><b>El administrador de la cuenta:</b> lo necesario para abrir una cuenta a tu nombre — si te inscribes. Son independientes de tu empresa asociada y de nosotros.</li>
+        <li><b>Otras empresas en nuestra lista de socios publicada:</b> tus datos de contacto y la información que nos diste — solo si das el permiso opcional de contacto. Podemos recibir un pago por la introducción. Nunca el contenido de tu informe crediticio.</li>
+        <li><b>Autoridades, reguladores o en relación con una venta del negocio:</b> lo que la ley exige, o para proteger contra fraudes.</li>
+      </ul>
+      <p>El contenido de tu informe crediticio nunca se comparte con nadie más que la empresa asociada que elijas. El permiso que nos diste para obtener tu informe no se extiende a terceros.</p>
+
+      <h2>7. Venta y transferencia de datos</h2>
+      <p>Algunas leyes estatales de privacidad definen "venta" de forma amplia, incluyendo la divulgación de información personal a cambio de dinero u otra contraprestación. Bajo esa definición, cuando das el permiso opcional de contacto y recibimos un pago por la introducción, esa divulgación puede considerarse una venta. Nunca ocurre sin que des ese permiso. El permiso nunca es obligatorio, nunca está marcado por nosotros, y se te ofrece exactamente el mismo programa lo des o no. Puedes retirarlo en cualquier momento escribiéndonos. No vendemos tu información en ninguna otra circunstancia, y nunca vendemos el contenido de tu informe crediticio.</p>
+
+      <h2>8. Tu informe crediticio</h2>
+      <p>Obtenemos tu informe crediticio del consumidor solo con tu permiso escrito, que das por separado durante la consulta, y únicamente para evaluarte para un programa de liquidación de deudas. Es una consulta suave: no afecta tu puntaje de crédito y los prestamistas no la ven. Si te rechazamos, o lo hace una empresa asociada, y esa decisión se basa total o parcialmente en tu informe, te lo informaremos y te daremos el aviso que exige la Ley de Informe Justo de Crédito (FCRA), incluyendo cómo obtener una copia gratuita de tu informe y cómo disputar cualquier información.</p>
+
+      <h2>9. Llamadas, mensajes y correos</h2>
+      <p>Te enviamos correos sobre tu solicitud porque nos pediste ayuda. Eso no es mercadotecnia y puedes detenerlo pidiéndonos. Te llamamos o enviamos mensajes — y las empresas asociadas en nuestra lista publicada también pueden hacerlo — solo si das el permiso opcional de contacto. Esos mensajes pueden usar tecnología automatizada. Pueden aplicarse tarifas de mensajes y datos, y la frecuencia varía. Puedes detenerlos en cualquier momento respondiendo STOP a un mensaje, o informándonos de cualquier otra forma razonable, incluyendo por correo o teléfono.</p>
+
+      <h2>10. Llamadas grabadas</h2>
+      <p>Antes de que comience cualquier programa, hay una breve llamada de bienvenida grabada para confirmar que entendiste lo que firmaste. Se te informa al inicio de la llamada. Guardamos la grabación y una transcripción escrita como registro de lo dicho. Si no deseas ser grabado, la llamada no puede realizarse y no podrás completar la inscripción en línea.</p>
+
+      <h2>11. Cómo la protegemos</h2>
+      <p>Todo lo que ingresas está cifrado en tránsito. La fecha de nacimiento, dirección y los últimos cuatro dígitos de tu número de Seguro Social están cifrados en reposo con AES-256, usando claves en un servicio de gestión de claves. Las contraseñas se cifran con bcrypt. El acceso está limitado al personal que lo necesita para su trabajo, y cada acceso se registra. Nuestros proveedores de servicios están obligados contractualmente a una protección equivalente. Ningún sistema es perfectamente seguro. Si una brecha afecta tu información personal, te notificaremos a ti y a las autoridades pertinentes según lo exige la ley.</p>
+
+      <h2>12. Cuánto tiempo la conservamos</h2>
+      <ul>
+        <li><b>Solicitudes sin inscripción:</b> [X] meses después de tu última actividad.</li>
+        <li><b>Solicitudes con inscripción:</b> [X] años.</li>
+        <li><b>Registros de permisos y confirmaciones de divulgación:</b> [X] años.</li>
+        <li><b>Grabaciones de llamadas de bienvenida y transcripciones:</b> [X] años.</li>
+        <li><b>Contenido del informe crediticio:</b> [X] meses.</li>
+        <li><b>Registros de exclusión (opt-out):</b> indefinidamente, para nunca contactarte de nuevo por error.</li>
+      </ul>
+      <p>Después de esos períodos eliminamos los registros o quitamos todo lo que te identifica.</p>
+
+      <h2>13. Tus derechos</h2>
+      <ul>
+        <li><b>Verlos</b> — pide una copia de lo que tenemos sobre ti.</li>
+        <li><b>Corregirlos</b> — pídenos corregir cualquier error.</li>
+        <li><b>Eliminarlos</b> — pídenos eliminarlos. Algunos registros deben conservarse por ley, y te diremos cuáles.</li>
+        <li><b>Cambiar tus permisos</b> — en cualquier momento, escribiéndonos.</li>
+        <li><b>Detener llamadas y mensajes</b> — responde STOP, o dínos de cualquier forma.</li>
+        <li><b>Excluirte de venta o transferencia</b> — ver sección 7.</li>
+        <li><b>Apelar</b> — si rechazamos una solicitud, puedes pedirnos reconsiderarla y te diremos cómo escalarla ante el fiscal general de tu estado.</li>
+      </ul>
+      <p>Escribe a {MAIL} o llama al {BRAND.supportPhone}. Respondemos en [45 días]. Nunca te trataremos de forma diferente por ejercer estos derechos. Puedes usar un agente autorizado, y podemos pedirte que confirmes que lo autorizaste.</p>
+
+      <h2>14. Derechos específicos por estado</h2>
+      <p>[El asesor legal deberá completar esto para cada estado activo — como mínimo: California (CCPA/CPRA), Texas, Virginia, Colorado, Connecticut, Oregón y cualquier otro donde haya programas disponibles.]</p>
+
+      <h2>15. Menores de edad</h2>
+      <p>Nuestro servicio es para adultos. No recopilamos a sabiendas información de personas menores de 18 años, y la consulta se detiene si nos indicas que eres menor. Si descubrimos que tenemos dicha información, la eliminamos.</p>
+
+      <h2>16. Cookies y análisis</h2>
+      <p>No usamos cookies para publicidad ni medición. Solo usamos las necesarias para que el sitio funcione y para mantener tu solicitud abierta. Si esto cambia, describiremos aquí qué se usa, qué recopila y cómo excluirte.</p>
+
+      <h2>17. Cambios a esta política</h2>
+      <p>Publicaremos cambios aquí con una nueva fecha y número de versión. Si un cambio es significativo, te lo informaremos por correo antes de que entre en vigor.</p>
+
+      <h2>18. Contacto</h2>
+      <p>{MAIL} · {BRAND.supportPhone} · {BRAND.address}</p>
+    </Doc>
+  );
   return (
     <Doc title="Privacy Policy">
       <h2>1. Who we are</h2>
@@ -136,6 +249,80 @@ export function Privacy() {
 }
 
 export function Terms() {
+  const { lang } = useApp();
+  const es = lang === "es";
+  if (es) return (
+    <Doc title="Terms of Conditions" titleEs="Términos y Condiciones">
+      <h2>1. Qué es Debtify y qué cubren estos términos</h2>
+      <p>Debtify es una plataforma tecnológica. No somos prestamista, bufete de abogados, agencia de asesoría de crédito, organización de reparación de crédito ni empresa de liquidación de deudas, y no negociamos con acreedores. Estos términos cubren este sitio web y la consulta de elegibilidad. No rigen tu programa. Si te inscribes, tu programa se rige por un contrato separado entre tú y una empresa asociada con licencia, que se nombra en pantalla antes de que firmes. Si algo en estos términos entra en conflicto con ese contrato, ese contrato rige tu programa.</p>
+
+      <h2>2. Quién puede usarlo</h2>
+      <p>Debes tener al menos 18 años, ser residente de un estado de EE. UU. donde haya disponible un programa asociado y poder celebrar un contrato vinculante. La liquidación de deudas no está disponible en todos los estados, y te lo informamos en las primeras preguntas si está disponible donde vives.</p>
+
+      <h2>3. Tu solicitud</h2>
+      <p>No creas una cuenta. Tu solicitud se guarda en el dispositivo y navegador que usaste. Si pierdes acceso a ese dispositivo, contáctanos y te ayudaremos a recuperar tu solicitud. Eres responsable de la exactitud de lo que nos informas. Dependemos de ello para evaluarte y preparar tu estimación.</p>
+
+      <h2>4. La consulta y la llamada de bienvenida</h2>
+      <p>La consulta toma unos cinco minutos. Respondes tres preguntas antes de que te pidamos tu nombre. Luego verificamos tu identidad, obtenemos tu informe crediticio con tu permiso y te mostramos una estimación junto con los costos y riesgos. Antes de que comience cualquier programa hay una breve llamada de bienvenida grabada para confirmar que entendiste lo que firmaste. No es una llamada de ventas. No puedes completar la inscripción sin ella.</p>
+      <p>Durante la consulta, una guía llamada Jay explica cada pregunta. Jay es software automatizado, no una persona, y no da asesoría financiera, legal ni fiscal. Si deseas hablar con una persona, puedes pedirlo en cualquier momento.</p>
+
+      <h2>5. Estimaciones</h2>
+      <p>Cualquier cifra que te mostremos antes de que firmes — depósito, duración del programa, costo total — es una estimación e ilustración. No es una oferta ni una garantía. Lo que ocurra en realidad depende de lo que tus acreedores acuerden y de que mantengas tus depósitos. Los acreedores no están obligados a negociar. Algunos se niegan, y un programa puede terminar con deudas pendientes.</p>
+
+      <h2>6. Riesgos que debes entender antes de inscribirte</h2>
+      <p>Estos se describen en detalle en nuestra <Link to="/legal/disclosures">página de divulgaciones</Link> y se te muestran uno por uno, cada uno confirmado por separado, antes de poder inscribirte:</p>
+      <ul>
+        <li>Un programa de liquidación bajará tu puntaje de crédito, y los pagos atrasados pueden permanecer en tu informe hasta siete años.</li>
+        <li>Los acreedores pueden seguir contactándote y pueden demandarte. Una sentencia puede permitir el embargo de salario o una cuenta bancaria.</li>
+        <li>Los saldos pueden crecer con cargos e intereses antes de liquidarse.</li>
+        <li>La deuda perdonada puede ser gravable y podrías recibir un formulario 1099-C.</li>
+        <li>No todas las deudas se liquidan. La mayoría de los programas duran de 30 a 48 meses.</li>
+      </ul>
+
+      <h2>7. Tarifas</h2>
+      <p>Debtify no te cobra nada. Debtify recibe pagos de las empresas asociadas cuando un cliente se inscribe. Cuando das el permiso opcional para que empresas asociadas te contacten, también podemos recibir un pago por esa introducción.</p>
+      <p>Tu empresa asociada cobra una tarifa de programa. Esa tarifa es un porcentaje de la deuda que inscribes, limitada por la ley estatal donde aplique, y se cobra solo después de que hayan ocurrido las tres cosas siguientes: se liquidó una deuda, aceptaste esa liquidación e hiciste un pago. Se cobra por cada deuda conforme se liquida, no todo de una vez, y nunca por deudas que no se hayan liquidado. Tus cifras exactas se muestran en pantalla antes de firmar, y los términos se detallan en tu contrato con la empresa asociada.</p>
+
+      <h2>8. Tu cuenta dedicada</h2>
+      <p>Si te inscribes, tus depósitos van a una cuenta abierta a tu nombre en un banco asegurado por la FDIC y administrada por un administrador independiente — uno que no es propiedad de, ni está afiliado con, ni recibe honorarios de referencia de tu empresa asociada ni de Debtify. Tú eres dueño del dinero en esa cuenta, incluidos los intereses que genere. Debtify nunca lo toca ni lo mueve. Puedes retirarlo en cualquier momento.</p>
+
+      <h2>9. Cancelación</h2>
+      <p>Puedes detener el programa en cualquier momento, sin penalización de Debtify. El dinero en tu cuenta dedicada es tuyo y te será devuelto, excepto los cargos que el administrador ya haya cobrado y las tarifas correctamente ganadas por tu empresa asociada en deudas que ya se liquidaron. Detener el programa no deshace lo que ya ocurrió. Si te vas a mitad del proceso, es posible que hayas sufrido el daño al crédito sin haber completado las liquidaciones.</p>
+
+      <h2>10. Registros y firmas electrónicas</h2>
+      <p>Aceptas recibir documentos de forma electrónica y firmarlos electrónicamente en lugar de en papel. Puedes solicitar una copia en papel en cualquier momento sin costo, y puedes retirar este consentimiento en cualquier momento — aunque no podrás completar la inscripción en línea sin él. Para recibir estos documentos necesitas un dispositivo con acceso a internet, un navegador web actualizado y una dirección de correo electrónico funcional. Puedes actualizar tu correo escribiendo a {MAIL}. Este consentimiento cubre todos los documentos relacionados con tu solicitud e inscripción.</p>
+
+      <h2>11. Comunicaciones</h2>
+      <p>Te enviaremos correos sobre tu solicitud. Si das el permiso opcional de contacto, Debtify y las empresas de nuestra lista de socios publicada pueden llamarte o enviarte mensajes, incluyendo con tecnología automatizada. Ese permiso nunca es obligatorio y nunca cambia el programa que se te ofrece. Puedes retirarlo en cualquier momento respondiendo STOP o informándonos de cualquier otra forma.</p>
+
+      <h2>12. Uso aceptable</h2>
+      <p>No uses indebidamente el servicio, intentes acceder a la información de otra persona, interfieras con su seguridad, lo copies a gran escala ni envíes información que no sea tuya o que no sea verdadera. Podemos suspender o terminar tu acceso si lo haces.</p>
+
+      <h2>13. Nuestro contenido</h2>
+      <p>El texto, diseño, guías y software de este sitio pertenecen a Debtify, Inc. o a nuestros licenciantes. Puedes leerlos y compartirlos para uso personal, pero no copiarlos, republicarlos ni reutilizarlos comercialmente sin nuestro permiso escrito.</p>
+
+      <h2>14. Empresas asociadas y otros enlaces</h2>
+      <p>Nombramos a la empresa asociada antes de que firmes y seleccionamos a los socios con cuidado, pero son negocios independientes. No somos responsables de sus actos u omisiones, y tu programa se rige por tu contrato con ellos. Cuando enlazamos a otras organizaciones — una agencia de asesoría de crédito, el IRS, un recurso de quiebra — no controlamos esos sitios y no somos responsables de su contenido.</p>
+
+      <h2>15. Cambios</h2>
+      <p>Podemos modificar o discontinuar partes del servicio. Si cambiamos estos términos, publicaremos la nueva versión aquí con nueva fecha y número de versión. Continuar usando el sitio después significa que aceptas los nuevos términos.</p>
+
+      <h2>16. Exención de garantías</h2>
+      <p>El sitio y la consulta se ofrecen "tal cual". No garantizamos que califiques, que algún acreedor acepte liquidar ni que alguna estimación resulte precisa. Debtify no da asesoría legal, financiera ni fiscal.</p>
+
+      <h2>17. Responsabilidad</h2>
+      <p>En la máxima medida que permita la ley, Debtify no es responsable de pérdidas indirectas, incidentales o consecuentes derivadas del uso de este sitio. Nada en estos términos limita ningún derecho que tengas bajo la ley de protección al consumidor, ni ninguna responsabilidad que no pueda excluirse legalmente.</p>
+
+      <h2>18. Disputas</h2>
+      <p>Estos términos se rigen por las leyes del Estado de California, sin tener en cuenta las normas de conflicto de leyes. [Decisión del asesor legal: cláusula de arbitraje con renuncia a demanda colectiva, o tribunales.]</p>
+
+      <h2>19. General</h2>
+      <p>Si alguna parte de estos términos se declara inaplicable, el resto sigue vigente. No hacer cumplir un término no implica renuncia al mismo. Podemos transferir nuestros derechos y obligaciones a otra empresa, por ejemplo si el negocio se vende; tú no puedes transferir los tuyos. Estos términos, junto con nuestra política de privacidad y nuestras divulgaciones, constituyen el acuerdo completo entre tú y Debtify sobre este sitio.</p>
+
+      <h2>20. Contacto</h2>
+      <p>{MAIL} · {BRAND.supportPhone} · {BRAND.address}</p>
+    </Doc>
+  );
   return (
     <Doc title="Terms of Conditions">
       <h2>1. What Debtify is, and what these terms cover</h2>
