@@ -7,7 +7,7 @@ const BRAND = {
   supportEmail: "help@godebtify.com",
   /** Shown on Contact/Privacy/Terms when set. Left empty until a real line is live —
    *  never ship an invented phone number to consumers. */
-  supportPhone: "1-800-263-3671",
+  supportPhone: "(619) 488-3957",
   address: "311 F St, Suite 105, Chula Vista, CA 91910",
   /** Shown in the footer when set, e.g. ["NMLS #000000"]. Leave empty until you have real ones. */
   licenses: [],
