@@ -522,7 +522,10 @@ export default function Home() {
           </div>
           <p style={{ fontSize: "14px", color: "var(--on-deep-soft, rgba(255,255,255,0.55))", margin: "6px 0 0", fontStyle: "italic" }}>If any of this changes your mind, that's this section doing its job.</p>
         </div>
-        <Link className="s-btn ghostbtn" style={{ display: "inline-block", marginTop: "12px" }} to="/legal/disclosures">{x.knowLink}</Link>
+        <div style={{ display: "flex", gap: "12px", marginTop: "12px", flexWrap: "wrap" }}>
+          <Link className="s-btn ghostbtn" style={{ flex: 1, textAlign: "center" }} to="/legal/disclosures">{x.knowLink}</Link>
+          <Link className="s-btn" style={{ flex: 1, textAlign: "center" }} to="/flow">{lang === "es" ? "Ver si califico" : "Check if you qualify"}</Link>
+        </div>
       </section>
 
       <div className="truststrip-early"><TrustStrip lang={lang} /></div>
