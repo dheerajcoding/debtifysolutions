@@ -187,8 +187,8 @@ function TrustStrip({ lang }) {
             <span className="ts-pulse" />
             {es ? "En vivo" : "Live"}
           </div>
-          <span className="ts-header-title">{es ? "Actividad en tiempo real" : "Real-time activity"}</span>
-          <span className="ts-updated">{es ? "Actualizado ahora" : "Updated just now"}</span>
+          <span className="ts-header-title">{es ? "HOY HASTA AHORA" : "TODAY SO FAR"}</span>
+          <span className="ts-updated">{es ? "Lo que realmente pasó hoy" : "What's actually happened today"}</span>
         </div>
 
         {/* ── main row: 4 equal columns ── */}
