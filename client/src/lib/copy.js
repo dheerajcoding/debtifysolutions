@@ -124,16 +124,16 @@ export function disclosures(p, L) {
 }
 export const RISKS = [
   { id: "credit", viz: "scoreDown", title: { en: "Your credit score will drop", es: "Tu puntaje de crédito bajará" },
-    body: { en: "The program usually requires you to stop paying your creditors while you save. This will hurt your credit score.", es: "El programa normalmente requiere que dejes de pagar a tus acreedores mientras ahorras. Esto afectará tu puntaje de crédito." },
+    body: { en: "The program usually requires you to stop paying your creditors while you save. This will hurt your credit score, and it can take years to recover.", es: "El programa normalmente requiere que dejes de pagar a tus acreedores mientras ahorras. Esto afectará tu puntaje de crédito y puede tardar años en recuperarse." },
     plain: { en: "Your score goes down while you're in the program.", es: "Tu puntaje baja mientras estás en el programa." } },
   { id: "collections", viz: "calls", title: { en: "Creditors may keep collecting, and may sue", es: "Los acreedores pueden seguir cobrando y demandarte" },
-    body: { en: "Creditors may keep calling, charge late fees and interest, and may take legal action. Balances may grow before they are settled.", es: "Los acreedores pueden seguir llamando, cobrar cargos por atraso e intereses, y tomar acciones legales. Tus saldos pueden crecer antes de liquidarse." },
+    body: { en: "They may keep calling, charge late fees and interest, and may take legal action. Balances can grow before they are settled.", es: "Pueden seguir llamando, cobrar cargos por atraso e intereses, y tomar acciones legales. Los saldos pueden crecer antes de liquidarse." },
     plain: { en: "Calls can continue, and a lawsuit is possible. If you're sued, tell us right away.", es: "Las llamadas pueden continuar y es posible una demanda. Si te demandan, avísanos de inmediato." } },
   { id: "tax", viz: "tax", title: { en: "Forgiven debt may be taxed", es: "La deuda perdonada puede pagar impuestos" },
-    body: { en: "Debt that is forgiven may count as income for taxes. Ask a tax professional about your situation.", es: "La deuda que se perdona puede contar como ingreso para impuestos. Consulta a un profesional de impuestos sobre tu caso." },
+    body: { en: "Debt that is forgiven may count as income. You could receive a 1099-C. Debtify does not give tax advice — talk to a tax professional about your situation.", es: "La deuda perdonada puede contar como ingreso. Podrías recibir un 1099-C. Debtify no da asesoría fiscal — habla con un profesional de impuestos sobre tu caso." },
     plain: { en: "The part that's forgiven might count as income at tax time.", es: "La parte perdonada podría contar como ingreso al declarar impuestos." } },
-  { id: "cancel", viz: "exit", title: { en: "You can cancel any time", es: "Puedes cancelar cuando quieras" },
-    body: { en: "You can leave the program at any time without a penalty from Debtify.", es: "Puedes salir del programa en cualquier momento sin penalización de Debtify." },
+  { id: "cancel", viz: "exit", title: { en: "Not every debt will settle", es: "No todas las deudas se liquidarán" },
+    body: { en: "Creditors don't have to negotiate, and some refuse. A program can end with debts still outstanding.", es: "Los acreedores no están obligados a negociar y algunos se niegan. Un programa puede terminar con deudas pendientes." },
     plain: { en: "You're never locked in.", es: "Nunca quedas atrapado." } },
 ];
 export const QUIZ = [
