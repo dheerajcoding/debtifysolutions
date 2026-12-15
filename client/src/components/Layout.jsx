@@ -36,8 +36,7 @@ export function Header() {
           {BRAND.supportPhone && <a className="navlink hide-sm hdr-phone" href={`tel:${BRAND.supportPhone.replace(/[^+\d]/g, "")}`}>☎ {BRAND.supportPhone}</a>}
           <LangSwitch />
           {user && ["staff", "admin"].includes(user.role) && <Link className="navlink hide-sm" to="/staff">{a.nav.staff}</Link>}
-          {/* Show "My application" only when there is an active or enrolled lead */}
-          {lead && <Link className="navlink hide-sm" to="/dashboard">{a.nav.dashboard}</Link>}
+          {/* My application link removed */}
           {/* CTA: "Continue" only while mid-flow; once done, reset to "Check my options" */}
           <Link id="siteCta" data-cta="cta_header" to="/apply">
             {isActive ? (lang === "es" ? "Continuar" : "Continue") : SITE[lang].cta}
