@@ -516,10 +516,8 @@ export default function Home() {
       <section className="s-sec tint reveal" id="risks">
         <p className="s-eyebrow">{x.riskE}</p>
         <h2 className="s-h2">{x.riskH}</h2>
-        <div className="risk-marquee">
-          <div className="risk-set">
-            {RISKS.map((r) => <div className="rcard risk-card" key={r.id}><Html html={viz(r.viz, lang)} /><h3>{r.title[lang]}</h3><p>{r.body[lang]}</p></div>)}
-          </div>
+        <div className="risk-set">
+          {RISKS.map((r) => <div className="rcard risk-card" key={r.id}><Html html={viz(r.viz, lang)} /><h3>{r.title[lang]}</h3><p>{r.body[lang]}</p></div>)}
         </div>
         <Link className="s-btn ghostbtn" style={{ display: "inline-block", marginTop: "12px" }} to="/legal/disclosures">{x.knowLink}</Link>
       </section>
