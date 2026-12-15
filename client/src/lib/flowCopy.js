@@ -209,7 +209,7 @@ export const A = {
     debtsH: "Deudas inscritas", debtStatus: { ENROLLED: "Inscrita", NEGOTIATING: "En negociación", SETTLED: "Liquidada" },
     scheduleH: "Calendario de depósitos", dateL: "Fecha", amountL: "Monto", statusCol: "Estado", depStatus: { SCHEDULED: "Pendiente", CLEARED: "Completado", FAILED: "No se hizo", CANCELLED: "Cancelado" }, showAll: "Ver todos", showLess: "Ver menos",
     docsH: "Documentos", agreement: "Resumen del contrato", consentsDoc: "Tus permisos", view: "Ver",
-    helpH: "¿Necesitas ayuda?", helpSub: "Pregúntale a your automated guide, o pide que un asesor de deudas te llame en horario hábil de EE. UU.", askJay: "Pregúntale a Jay", callMe: "Pedir una llamada", callReq: "Gracias. Un asesor de deudas te llamará en horario hábil de EE. UU.",
+    helpH: "¿Necesitas ayuda?", helpSub: "Pregúntale a tu guía automatizado, o pide que un asesor de deudas te llame en horario hábil de EE. UU.", askJay: "Pregúntale a Jay", callMe: "Pedir una llamada", callReq: "Gracias. Un asesor de deudas te llamará en horario hábil de EE. UU.",
     cancelH: "Cancelar tu programa", cancelSub: "Puedes salir cuando quieras sin penalización de Debtify. El dinero de tu cuenta dedicada sigue siendo tuyo, menos cualquier cargo de la cuenta.",
     cancelBtn: "Cancelar mi programa", cancelConfirm: "Sí, cancelar mi programa", keep: "Mantener mi programa", cancelledMsg: "Tu programa está cancelado. Los depósitos programados se detuvieron.",
     callHuman: "Una persona de nuestro equipo te llamará dentro de un día hábil para terminar tu inscripción.",

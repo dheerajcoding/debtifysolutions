@@ -219,13 +219,12 @@ export function Contact() {
         <div className="panel stack">
           <h3>{es ? "Pregúntale a Jay" : "Ask Jay"}</h3>
           <p className="small">{es ? "Respuestas inmediatas sobre tarifas, crédito, plazos y lo que sigue." : "Instant answers about fees, credit, timing and what happens next."}</p>
-          <Link className="btn as-link narrow" to={lead ? "/dashboard" : "/apply"} onClick={() => setTimeout(openChat, 50)}>{es ? "Abrir el chat" : "Open the chat"}</Link>
+          <Link className="btn as-link narrow" to="/apply" onClick={() => setTimeout(openChat, 50)}>{es ? "Abrir el chat" : "Open the chat"}</Link>
         </div>
         <div className="panel stack">
           <h3>{es ? "Habla con un asesor de deudas" : "Talk to a debt counsellor"}</h3>
           <p className="small">{es ? "Lunes a viernes, 9 a. m. a 6 p. m. (hora del Este)." : "Monday to Friday, 9am to 6pm Eastern."}</p>
           <p>{BRAND.supportPhone && <><b>{BRAND.supportPhone}</b><br /></>}{MAIL}</p>
-          {lead && <p className="small">{es ? "Desde tu panel puedes pedir que te llamemos." : "From your dashboard you can request a call back."}</p>}
         </div>
       </div>
       <h2>{es ? "Si estás pasando por un momento difícil" : "If you're going through a hard time"}</h2>
