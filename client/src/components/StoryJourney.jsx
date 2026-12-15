@@ -51,6 +51,14 @@ export default function StoryJourney() {
     return () => clearInterval(id);
   }, [enh, visible, paused, stopped]);
 
+  function go(dir) {
+    const k = (curRef.current + dir + IMGS.length) % IMGS.length;
+    setPrev(curRef.current);
+    curRef.current = k;
+    setCur(k);
+    setStopped(true);
+  }
+
   return (
     <section className={"jstory" + (enh ? " enh" : "")} aria-labelledby="jstoryH">
       <h2 className="sr-only" id="jstoryH">{s.sr}</h2>
@@ -77,8 +85,10 @@ export default function StoryJourney() {
           ))}
           {enh && (
             <>
+              <button type="button" className="jarrow jarrow-prev" aria-label={lang === "es" ? "Anterior" : "Previous"} onClick={() => go(-1)}>&#8249;</button>
+              <button type="button" className="jarrow jarrow-next" aria-label={lang === "es" ? "Siguiente" : "Next"} onClick={() => go(1)}>&#8250;</button>
               <div className="jdots" aria-hidden="true">
-                {IMGS.map((_, i) => <span key={i} className={"jdot" + (i === cur ? " on" : "")} />)}
+                {IMGS.map((_, i) => <span key={i} className={"jdot" + (i === cur ? " on" : "")} onClick={() => go(i - cur)} style={{cursor:"pointer"}} />)}
               </div>
               <button type="button" className="jpause" aria-pressed={stopped} aria-label={stopped ? (lang === "es" ? "Reanudar" : "Play") : (lang === "es" ? "Pausar" : "Pause")} onClick={() => setStopped((v) => !v)}>
                 {stopped ? "▶" : "❚❚"}
