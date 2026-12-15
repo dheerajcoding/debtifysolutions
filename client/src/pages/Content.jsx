@@ -393,10 +393,10 @@ export function LegalDisclosures() {
   return (
     <SiteLayout>
       <article className="page doc content">
-        <p className="s-eyebrow">Disclosures</p>
-        <h1>{m.title}</h1>
-        <p className="lede">{m.description}</p>
-        <Posture />
+        <p className="s-eyebrow">{lang === "es" ? "Divulgaciones" : "Disclosures"}</p>
+        <h1>{lang === "es" ? "Divulgaciones" : m.title}</h1>
+        <p className="lede">{lang === "es" ? "Las cinco divulgaciones que se muestran dentro del proceso de inscripción, tomadas del mismo archivo de configuración para que la página pública y las pantallas del proceso no puedan decir cosas distintas." : m.description}</p>
+        <p className="posture">{lang === "es" ? "Debtify es una plataforma tecnológica, no un proveedor de liquidación de deudas. Los programas son ofrecidos por empresas asociadas con licencia donde se requiere, que contratan contigo directamente." : BRAND.posture}</p>
         <p className="small">{lang === "es" ? "Estas son las cinco cosas que deberás leer y reconocer antes de unirte a un programa — una a la vez, cada una en su propia pantalla. El texto de abajo es exactamente lo que verás. Esto no es un resumen." : "These are the five things you'll be asked to read and acknowledge before you can join a program — one at a time, each on its own screen. The wording below is exactly what you'll see. Nothing here is a summary."}</p>
         {Object.values(DISCLOSURES).map((d) => {
           const t = lang === "es" ? { ...d, ...DISCLOSURES_ES[d.key] } : d;
