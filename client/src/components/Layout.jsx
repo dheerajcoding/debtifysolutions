@@ -39,7 +39,7 @@ export function Header() {
           {/* My application link removed */}
           {/* CTA: "Continue" only while mid-flow; once done, reset to "Check my options" */}
           <Link id="siteCta" data-cta="cta_header" to="/apply">
-            {isActive ? (lang === "es" ? "Continuar" : "Continue") : SITE[lang].cta}
+            {SITE[lang].cta}
           </Link>
         </div>
       </div>
