@@ -231,7 +231,7 @@ export const SITE = {
     riskE: "The honest part", riskH: "Know the downsides before you start",
     tourE: "See inside", tourH: "Every screen, before you start", tourP: "This is exactly what you'll see. your automated guide explains each step, every cost and risk has a picture, and you can switch to Spanish at any time.",
     statesE: "Where it's available", statesH: "Programs available in these states", statesP: "Not listed? Our partner programs can't enroll you there yet. A nonprofit credit counselor may be able to help.",
-    faqE: "Guides", faqH: "Your guides to debt relief",
+    faqE: "Guides", faqH: "Your guide to debt relief",
     faq: [["Is debt settlement a loan?", "No — you're not borrowing anything. You save into an account in your own name, and a licensed company negotiates with your creditors to settle each debt for less than the full balance, if they agree."],
       ["Will checking my options hurt my credit score?", "No. Checking uses a soft inquiry, which doesn't affect your score. Enrolling is different — a program will lower your score, because you stop paying creditors while you save. We show you that before you decide."],
       ["Do I pay anything up front?", "No. Nothing to check, nothing to sign up, nothing while you save. A fee applies only after a debt is settled and you've made a payment on that settlement — typically 15–25% of the debt you enrol, capped lower in some states, and always shown before you sign."],
