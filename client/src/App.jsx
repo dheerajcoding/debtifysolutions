@@ -74,8 +74,8 @@ export default function App() {
         <Route path="/signup" element={<Navigate to="/apply" replace />} />
         <Route path="/forgot-password" element={<Forgot />} />
         <Route path="/reset-password" element={<Reset />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/dashboard/agreement" element={<Agreement />} />
+        <Route path="/dashboard" element={<Navigate to="/apply" replace />} />
+        <Route path="/dashboard/agreement" element={<Navigate to="/apply" replace />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/staff" element={<RequireStaff><Staff /></RequireStaff>} />
         <Route path="/portal" element={<Navigate to="/dashboard" replace />} />

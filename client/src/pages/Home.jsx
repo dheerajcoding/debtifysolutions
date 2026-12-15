@@ -249,7 +249,7 @@ function TrustStrip({ lang }) {
 }
 
 export default function Home() {
-  const { lang, meta, lead, setUi, a, x: fx } = useApp();
+  const { lang, meta, setUi, a, x: fx } = useApp();
   const nav = useNavigate();
   const glanceRef = useRef(null);
   const glanceIn = useSeen(glanceRef);
@@ -277,7 +277,6 @@ export default function Home() {
   const x = SITE[lang], ap = AP[lang];
   const guide = x.guide;
   const hp = meta?.sample;
-  const resume = lead && lead.step > 1 && lead.step < 10;
   const faqs = FAQ_PICK.map((i) => x.faq[i]);
   // The sample plan reports ranges (honest estimates); render them as a range and
   // size the "est. total paid" bar off the upper end.
@@ -310,13 +309,7 @@ export default function Home() {
             <p className="s-eyebrow">{x.eyebrow}</p>
             <h1 className="s-h1">{x.h1}</h1>
             <p className="s-sub">{x.heroSub}</p>
-            {resume ? (
-              <div className="s-ctas">
-                <button className="s-btn" onClick={() => start(undefined, "cta_hero_resume")}>{a.continueApp}</button>
-                <p className="hero-meta">{a.stepOf(lead.step, fx.stepNames[lead.step])}</p>
-              </div>
-            ) : (
-              <div className="hero-bands">
+            <div className="hero-bands">
                 <p className="band-q">{x.bandQ}</p>
                 <p className="band-sub">{x.bandSub}</p>
                 <div className="band-btns">
@@ -326,7 +319,6 @@ export default function Home() {
                 </div>
                 <p className="hero-meta">{x.bandMeta}</p>
               </div>
-            )}
             <ul className="trust">
               {x.chips.map((c) => (
                 <li key={c}><Html as="span" className="ic" html={TICK} />{c}</li>
