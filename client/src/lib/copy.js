@@ -250,7 +250,7 @@ export const SITE = {
       ["your automated guide answers as you go", "Stuck on a question? Tap \"Ask your automated guide\" on any screen. Every cost and every risk is explained in plain words, in English or Spanish."],
       ["You decide, you stay in control", "Nothing is charged until a debt is actually settled, and you can pause or leave at any time. Your money stays in an account in your own name."],
     ],
-    secE: "Built to be trusted", secH: "Your information is safe, and the rules are on your side",
+    secE: "Before you start", secH: "Four things that are true whatever you decide",
     security: [
       ["lock", "Only what we need", "We ask for the last four of your Social Security number, once, to find your accounts. We never store the full number."],
       ["shield", "Checking costs your credit nothing", "A soft check doesn't affect your score. A settlement program will — and we show you how much before you decide."],
@@ -346,7 +346,7 @@ export const SITE = {
       ["your automated guide responde mientras avanzas", "¿Dudas con una pregunta? Toca \"Pregúntale a your automated guide\" en cualquier pantalla. Cada costo y cada riesgo se explica en palabras simples, en inglés o español."],
       ["Tú decides y tienes el control", "No se cobra nada hasta liquidar una deuda, y puedes pausar o salir cuando quieras. Tu dinero queda en una cuenta a tu nombre."],
     ],
-    secE: "Hecho para dar confianza", secH: "Tu información está segura y las reglas están de tu lado",
+    secE: "Antes de empezar", secH: "Cuatro cosas que son ciertas, decidas lo que decidas",
     security: [
       ["lock", "Solo lo necesario", "Te pedimos los últimos cuatro dígitos de tu número de Seguro Social, una vez, para encontrar tus cuentas. Nunca almacenamos el número completo."],
       ["shield", "Consultar no cuesta nada a tu crédito", "Una consulta suave no afecta tu puntaje. Un programa de liquidación sí lo hará — y te mostramos cuánto antes de que decidas."],
