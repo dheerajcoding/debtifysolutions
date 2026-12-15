@@ -173,8 +173,8 @@ export const SITE = {
     eyebrow: "Clear answers · Your pace · Your decision", h1: "See whether debt settlement is right for you",
     sub: "Costs, risks and credit impact shown before you decide. About five minutes. No sales call.",
     revE: "Customer feedback", revH: "What customers say about Debtify",
-    wygE: "What you actually get", wygH: "No call unless you ask for one",
-    wygP: "Most debt relief sites collect your number and call you. This one does not. You answer a few questions, see your own figures and the full cost, and decide afterwards whether you want to speak to anyone.",
+    wygE: "How this is different", wygH: "One call, and it isn't a sales call.",
+    wygP: "Five minutes, on your own. The only call comes at the end, and it's there to check you understood what you're signing.",
     wygList: ["Every disclosure on its own screen, acknowledged separately", "Your exact fee, deposit and program length shown before you sign", "Partner provider named before you sign, not after", "Leave at any time, no penalty from Debtify"],
     story: {
       sr: "Your journey in four stages",
@@ -268,8 +268,8 @@ export const SITE = {
     eyebrow: "Respuestas claras · A tu ritmo · Tú decides", h1: "Descubre si la liquidación de deudas es la opción correcta para ti",
     sub: "Costos, riesgos e impacto en tu crédito antes de decidir. Unos cinco minutos. Sin llamadas de ventas.",
     revE: "Opiniones de clientes", revH: "Lo que dicen los clientes sobre Debtify",
-    wygE: "Lo que realmente obtienes", wygH: "Sin llamada de ventas, a menos que la pidas",
-    wygP: "La mayoría de los sitios de alivio de deudas toman tu número y te llaman. Este no. Respondes unas preguntas, ves tus propias cifras y el costo completo, y luego decides si quieres hablar con alguien.",
+    wygE: "En qué se diferencia esto", wygH: "Una llamada, y no es una llamada de ventas.",
+    wygP: "Cinco minutos, por tu cuenta. La única llamada llega al final, y es para verificar que entendiste lo que estás firmando.",
     wygList: ["Cada divulgación en su propia pantalla, reconocida por separado", "Tu tarifa exacta, depósito y plazo del programa mostrados antes de firmar", "Proveedor asociado nombrado antes de firmar, no después", "Sal cuando quieras, sin penalidad de Debtify"],
     story: {
       sr: "Tu recorrido en cuatro etapas",
