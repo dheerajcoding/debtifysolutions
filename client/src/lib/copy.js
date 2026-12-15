@@ -135,6 +135,9 @@ export const RISKS = [
   { id: "cancel", viz: "exit", title: { en: "Not every debt will settle", es: "No todas las deudas se liquidarán" },
     body: { en: "Creditors don't have to negotiate, and some refuse. A program can end with debts still outstanding.", es: "Los acreedores no están obligados a negociar y algunos se niegan. Un programa puede terminar con deudas pendientes." },
     plain: { en: "You're never locked in.", es: "Nunca quedas atrapado." } },
+  { id: "timing", viz: "months", title: { en: "It takes years, not months", es: "Toma años, no meses" },
+    body: { en: "Most programs run 24 to 48 months, and the first settlement usually takes several months of saving.", es: "La mayoría de los programas duran de 24 a 48 meses, y la primera liquidación suele tardar varios meses de ahorro." },
+    plain: { en: "It takes years, not months.", es: "Toma años, no meses." } },
 ];
 export const QUIZ = [
   { id: "fee", q: { en: "When is the program fee charged?", es: "¿Cuándo se cobra la tarifa del programa?" },
