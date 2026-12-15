@@ -87,7 +87,7 @@ export function Footer() {
           </div>
         </div>
         <div className="foot-legalbox">
-          <p className="foot-legal">{x.legal}</p>
+          {x.legal.split("\n\n").map((p, i) => <p key={i} className="foot-legal">{p}</p>)}
           <p className="foot-posture">{x.posture || BRAND.posture}</p>
           <p className="foot-comp">{x.comp} {x.imgNote}</p>
         </div>
