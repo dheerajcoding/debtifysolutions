@@ -137,7 +137,7 @@ export function Privacy() {
 
 export function Terms() {
   return (
-    <Doc title="Terms of Use">
+    <Doc title="Terms of Conditions">
       <h2>1. What Debtify is, and what these terms cover</h2>
       <p>Debtify is a technology platform. We are not a lender, law firm, credit counselling agency, credit repair organization or debt settlement company, and we do not negotiate with creditors. These terms cover this website and the eligibility check. They do not govern your program. If you enrol, your program is governed by a separate agreement between you and a licensed partner company, which is named on screen before you sign. If anything in these terms conflicts with that agreement, that agreement governs your program.</p>
 
