@@ -29,7 +29,6 @@ export default function Apply() {
           <Logo />
           <div className="right">
             <LangSwitch />
-            <button type="button" className="aphelp" onClick={openChat}>{x.ask}</button>
             {lead && lead.step > 1 && <Link className="navlink hide-sm" to="/dashboard">{a.nav.dashboard}</Link>}
           </div>
         </div>
