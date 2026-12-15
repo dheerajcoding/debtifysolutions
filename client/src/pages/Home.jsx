@@ -524,7 +524,7 @@ export default function Home() {
         </div>
         <div style={{ display: "flex", gap: "12px", marginTop: "12px", flexWrap: "wrap" }}>
           <Link className="s-btn ghostbtn" style={{ flex: 1, textAlign: "center" }} to="/legal/disclosures">{x.knowLink}</Link>
-          <Link className="s-btn" style={{ flex: 1, textAlign: "center" }} to="/flow">{lang === "es" ? "Ver si califico" : "Check if you qualify"}</Link>
+          <Link className="s-btn" style={{ flex: 1, textAlign: "center" }} to="/flow">{lang === "es" ? "Validador de deuda" : "Debt Validator"}</Link>
         </div>
       </section>
 
