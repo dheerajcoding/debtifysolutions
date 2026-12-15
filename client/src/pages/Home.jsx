@@ -519,7 +519,7 @@ export default function Home() {
         <div style={{ display: "flex", flexWrap: "nowrap", gap: "12px", overflowX: "auto", WebkitOverflowScrolling: "touch", paddingBottom: "8px", width: "100%" }}>
           {RISKS.map((r) => <div className="rcard" key={r.id} style={{ flex: "0 0 220px", minWidth: "220px", maxWidth: "220px" }}><Html html={viz(r.viz, lang)} /><h3>{r.title[lang]}</h3><p>{r.body[lang]}</p></div>)}
         </div>
-        <p style={{ fontSize: "14px", color: "var(--on-deep-soft, rgba(255,255,255,0.55))", margin: "4px 0 0", fontStyle: "italic" }}>If any of this changes your mind, that's this section doing its job.</p>
+        <p style={{ fontSize: "14px", color: "var(--on-deep-soft, rgba(255,255,255,0.55))", margin: "4px 0 0", fontStyle: "italic", paddingLeft: 0, alignSelf: "flex-start" }}>If any of this changes your mind, that's this section doing its job.</p>
         <Link className="s-btn ghostbtn" style={{ display: "inline-block", marginTop: "12px" }} to="/legal/disclosures">{x.knowLink}</Link>
       </section>
 
