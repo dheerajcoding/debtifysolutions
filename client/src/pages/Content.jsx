@@ -397,7 +397,7 @@ export function LegalDisclosures() {
         <h1>{m.title}</h1>
         <p className="lede">{m.description}</p>
         <Posture />
-        <p className="small">These are read from the same registry the application screens render, so the two cannot say different things. Each version is hashed and the hash is recorded when you acknowledge it.</p>
+        <p className="small">These are the five things you'll be asked to read and acknowledge before you can join a program — one at a time, each on its own screen. The wording below is exactly what you'll see. Nothing here is a summary.</p>
         {Object.values(DISCLOSURES).map((d) => {
           const t = lang === "es" ? { ...d, ...DISCLOSURES_ES[d.key] } : d;
           return (
@@ -409,6 +409,8 @@ export function LegalDisclosures() {
             </section>
           );
         })}
+        <p className="small">The text above is drawn from the same source the enrollment screens use, so the public page and the screens can't drift apart. Each version is recorded with a fingerprint, and that fingerprint is stored alongside your acknowledgement — so there's a permanent record of exactly which wording you were shown, and when.</p>
+        <p className="small">Questions about any of this? <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a></p>
         <section className="c-sec">
           <h2>{lang === "es" ? "Permisos que te pedimos" : "Permissions we ask for"}</h2>
           {CONSENTS.map((c) => {

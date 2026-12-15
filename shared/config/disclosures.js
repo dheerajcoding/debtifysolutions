@@ -4,13 +4,10 @@ const DISCLOSURES = {
     version: "2026-09-22.1",
     title: "You pay nothing until a debt is settled",
     body: [
-      "No fee is charged until all three of these have happened:",
-      "1. One of your debts has been settled",
-      "2. You have agreed to that settlement",
-      "3. You have made a payment on it",
-      "The money you deposit each month is yours, held in your own account, and used to fund settlements. It is not a payment to us."
+      "A fee is charged only when a debt has been settled, you agreed to that settlement, and you've made a payment on it — for each debt as it settles, never all at once.",
+      "Your monthly deposit is yours. It sits in your own account and funds the settlements. It is not a payment to us."
     ],
-    acknowledgement: "I understand I pay no fee until a debt is settled and I have paid on it.",
+    acknowledgement: "I understand I pay no fee until a debt I agreed to settle has been settled and I have made a payment on it.",
     gate: "ack_advance_fee",
     tsr: "16 CFR 310.4(a)(5)"
   },
@@ -19,8 +16,8 @@ const DISCLOSURES = {
     version: "2026-09-22.1",
     title: "The money stays yours",
     body: [
-      "Your dedicated account is opened in your name at an FDIC-insured bank, run by an independent administrator that Debtify does not own and has no financial relationship with.",
-      "Who owns the money: you. You can withdraw it at any time. You can leave the program at any time without penalty, and your balance is returned."
+      "Your dedicated account is opened in your name at an FDIC-insured bank and run by an independent administrator — one that is not owned by, affiliated with, or paid referral fees by the company running your program, or by Debtify.",
+      "You own the money, including any interest it earns. You can withdraw it at any time. You can leave the program at any time without penalty, and your balance is returned to you, apart from fees already properly charged for debts that were settled."
     ],
     acknowledgement: "I understand the account is mine, I control it, and I can leave at any time without penalty.",
     gate: "ack_dedicated_account",
