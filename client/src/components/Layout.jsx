@@ -91,7 +91,7 @@ export function Footer() {
           <p className="foot-posture">{x.posture || BRAND.posture}</p>
           <p className="foot-comp">{x.comp} {x.imgNote}</p>
         </div>
-        <div className="foot-base"><span>Debtify is built by a team that has worked in US debt settlement for over twenty years &nbsp;·&nbsp; © {new Date().getFullYear()} Debtify</span></div>
+        <div className="foot-base"><span>{es ? "Debtify está construido por un equipo con más de veinte años de experiencia en liquidación de deudas en EE. UU." : "Debtify is built by a team that has worked in US debt settlement for over twenty years"} &nbsp;·&nbsp; © {new Date().getFullYear()} Debtify</span></div>
       </div>
     </footer>
   );

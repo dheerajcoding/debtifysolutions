@@ -10,8 +10,8 @@ export default function Apply() {
   const { x, a, lang, lead, leadLoaded, openChat } = useApp();
   const step = lead ? lead.step : 1;
   useEffect(() => {
-    document.title = "Apply · Debtify";
-  }, []);
+    document.title = `${lang === "es" ? "Solicitud" : "Apply"} · Debtify`;
+  }, [lang]);
   // Funnel events for analytics (sent only if the visitor accepted cookies and IDs are configured).
   const sent = useRef(0);
   useEffect(() => {

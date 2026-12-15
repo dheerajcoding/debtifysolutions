@@ -47,14 +47,16 @@ export function FAQ({ items, title = "Questions" }) {
   );
 }
 
-function CTA({ title = "See your real options", sub = "Free to check. No obligation. Nothing pre-checked." }) {
+function CTA({ title, sub }) {
+  const { lang } = useApp();
+  const es = lang === "es";
   return (
     <section className="s-end c-end">
-      <h2 className="s-h2">{title}</h2>
-      <p>{sub}</p>
+      <h2 className="s-h2">{title || (es ? "Ve tus opciones reales" : "See your real options")}</h2>
+      <p>{sub || (es ? "Gratis. Sin compromiso. Nada marcado de antemano." : "Free to check. No obligation. Nothing pre-checked.")}</p>
       <div className="row-wrap center-row">
-        <Link className="s-btn" to="/apply">Start the check</Link>
-        <Link className="s-btn ghostbtn-dark" to="/alternatives">Compare all options first</Link>
+        <Link className="s-btn" to="/apply">{es ? "Comenzar la consulta" : "Start the check"}</Link>
+        <Link className="s-btn ghostbtn-dark" to="/alternatives">{es ? "Comparar todas las opciones primero" : "Compare all options first"}</Link>
       </div>
     </section>
   );
@@ -89,6 +91,7 @@ function Prose({ blocks }) {
 // ------------------------------------------------------------------ how it works
 export function HowItWorks() {
   const m = PAGE_META.how;
+  const { lang } = useApp();
   useMeta(m.title, m.description, "/how-it-works");
   useEffect(() => {
     const el = document.createElement("script");
@@ -100,7 +103,7 @@ export function HowItWorks() {
   return (
     <SiteLayout>
       <article className="page doc content">
-        <p className="s-eyebrow">How it works</p>
+        <p className="s-eyebrow">{lang === "es" ? "Cómo funciona" : "How it works"}</p>
         <h1>{m.title}</h1>
         <p className="lede">{m.description}</p>
         <EnglishOnly />
@@ -115,11 +118,11 @@ export function HowItWorks() {
                 <p>{lead}</p>
                 {hasMore && (
                   <details className="more">
-                    <summary>What happens in this step</summary>
+                    <summary>{lang === "es" ? "Qué ocurre en este paso" : "What happens in this step"}</summary>
                     <div className="more-body">
                       {rest.map((t, i) => <p key={i}>{t}</p>)}
                       {p.points.length > 0 && <ul>{p.points.map((t, i) => <li key={i}>{t}</li>)}</ul>}
-                      {p.exit && <p className="note note-warn"><b>Where it can stop:</b> {p.exit}</p>}
+                      {p.exit && <p className="note note-warn"><b>{lang === "es" ? "Dónde puede detenerse:" : "Where it can stop:"}</b> {p.exit}</p>}
                     </div>
                   </details>
                 )}
@@ -137,26 +140,31 @@ export function HowItWorks() {
 // ------------------------------------------------------------------ alternatives
 export function Alternatives() {
   const m = PAGE_META.alternatives;
+  const { lang } = useApp();
+  const es = lang === "es";
   useMeta(m.title, m.description, "/alternatives");
-  // Lead with the three things people actually compare on; the rest stays one tap away.
-  const rows = [["What it is", "what"], ["What it costs", "cost"], ["Credit", "credit"]];
-  const moreRows = [["Timeline", "timeline"], ["Tends to suit", "suits"], ["The downside", "downside"], ["Where to go", "where"]];
+  const rows = es
+    ? [["Qué es", "what"], ["Qué cuesta", "cost"], ["Crédito", "credit"]]
+    : [["What it is", "what"], ["What it costs", "cost"], ["Credit", "credit"]];
+  const moreRows = es
+    ? [["Plazo", "timeline"], ["Suele convenir a", "suits"], ["La desventaja", "downside"], ["Dónde ir", "where"]]
+    : [["Timeline", "timeline"], ["Tends to suit", "suits"], ["The downside", "downside"], ["Where to go", "where"]];
   return (
     <SiteLayout>
       <article className="page doc content wide">
-        <p className="s-eyebrow">Your options</p>
+        <p className="s-eyebrow">{es ? "Tus opciones" : "Your options"}</p>
         <h1>{m.title}</h1>
         <p className="lede">{m.description}</p>
         <EnglishOnly />
-        <div className="note note-stop"><b>The one difference that matters most</b><p>{AUTOMATIC_STAY_NOTE}</p></div>
+        <div className="note note-stop"><b>{es ? "La diferencia más importante" : "The one difference that matters most"}</b><p>{AUTOMATIC_STAY_NOTE}</p></div>
         <div className="opt-grid reveal-stagger">
           {OPTIONS.map((o, i) => (
             <section key={o.id} className="card opt" id={o.id}>
-              <span className="chip c-info">{i + 1} of {OPTIONS.length}</span>
+              <span className="chip c-info">{i + 1} {es ? "de" : "of"} {OPTIONS.length}</span>
               <h2>{o.name}</h2>
               <dl>{rows.map(([label, k]) => <div key={k}><dt>{label}</dt><dd>{o[k]}</dd></div>)}</dl>
               <details className="more">
-                <summary>Timeline, trade-offs and where to go</summary>
+                <summary>{es ? "Plazo, ventajas y desventajas, y dónde ir" : "Timeline, trade-offs and where to go"}</summary>
                 <dl>{moreRows.map(([label, k]) => <div key={k}><dt>{label}</dt><dd>{o[k]}</dd></div>)}</dl>
               </details>
             </section>
@@ -172,11 +180,13 @@ export function Alternatives() {
 // ------------------------------------------------------------------ guides
 export function GuidesIndex() {
   const m = PAGE_META.guides;
+  const { lang } = useApp();
+  const es = lang === "es";
   useMeta(m.title, m.description, "/guides");
   return (
     <SiteLayout>
       <article className="page doc content">
-        <p className="s-eyebrow">Guides</p>
+        <p className="s-eyebrow">{es ? "Guías" : "Guides"}</p>
         <h1>{m.title}</h1>
         <p className="lede">{m.description}</p>
         <EnglishOnly />
@@ -192,7 +202,7 @@ export function GuidesIndex() {
                   <Link key={g.slug} to={`/guides/${g.slug}`} className="card guide-card">
                     <h3>{g.title}</h3>
                     <p className="small">{g.summary}</p>
-                    <span className="small">{readingMinutesOf(g)} min read · Reviewed {formatReviewDate(g.lastReviewedISO)}</span>
+                    <span className="small">{readingMinutesOf(g)} {es ? "min de lectura · Revisado" : "min read · Reviewed"} {formatReviewDate(g.lastReviewedISO)}</span>
                   </Link>
                 ))}
               </div>
@@ -204,17 +214,20 @@ export function GuidesIndex() {
   );
 }
 
-function Byline({ g }) {
+function Byline({ g, lang }) {
+  const es = lang === "es";
   return (
     <div className="byline">
-      <p><b>{g.author.name}</b>, {g.author.role}{g.reviewedBy ? <> · Reviewed by <b>{g.reviewedBy.name}</b>, {g.reviewedBy.role}</> : null}</p>
-      <p className="small">Published {formatReviewDate(g.publishedISO)} · Last reviewed {formatReviewDate(g.lastReviewedISO)} · {readingMinutesOf(g)} min read</p>
+      <p><b>{g.author.name}</b>, {g.author.role}{g.reviewedBy ? <> · {es ? "Revisado por" : "Reviewed by"} <b>{g.reviewedBy.name}</b>, {g.reviewedBy.role}</> : null}</p>
+      <p className="small">{es ? "Publicado" : "Published"} {formatReviewDate(g.publishedISO)} · {es ? "Última revisión" : "Last reviewed"} {formatReviewDate(g.lastReviewedISO)} · {readingMinutesOf(g)} {es ? "min de lectura" : "min read"}</p>
     </div>
   );
 }
 
 export function GuidePage() {
   const { slug } = useParams();
+  const { lang } = useApp();
+  const es = lang === "es";
   const g = guideBySlug(slug);
   useMeta(g ? g.metaTitle : "Not found", g?.metaDescription, g ? `/guides/${g.slug}` : null);
   useEffect(() => {
@@ -235,14 +248,14 @@ export function GuidePage() {
     <SiteLayout>
       <article className="page doc content guide">
         <div className="guide-header">
-          <nav className="crumbs"><Link to="/guides">Guides</Link>{clusterTitle && <> / <span>{clusterTitle}</span></>}</nav>
+          <nav className="crumbs"><Link to="/guides">{es ? "Guías" : "Guides"}</Link>{clusterTitle && <> / <span>{clusterTitle}</span></>}</nav>
           <h1>{g.title}</h1>
           <p className="lede">{g.summary}</p>
-          <Byline g={g} />
+          <Byline g={g} lang={lang} />
           <div className="guide-trust-bar">
-            <span>Fact-checked</span>
-            <span>Sources cited</span>
-            <span>Expert reviewed</span>
+            <span>{es ? "Verificado" : "Fact-checked"}</span>
+            <span>{es ? "Fuentes citadas" : "Sources cited"}</span>
+            <span>{es ? "Revisado por experto" : "Expert reviewed"}</span>
           </div>
           <EnglishOnly />
         </div>
@@ -250,7 +263,7 @@ export function GuidePage() {
           {toc.length > 2 && (
             <aside className="guide-sidebar">
               <nav className="guide-toc">
-                <p className="gtoc-label">On this page</p>
+                <p className="gtoc-label">{es ? "En esta página" : "On this page"}</p>
                 <ol>{toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
               </nav>
             </aside>
@@ -259,14 +272,14 @@ export function GuidePage() {
             <div className="prose"><Prose blocks={g.blocks} /></div>
             {g.faqs.length > 0 && <FAQ items={g.faqs} />}
             <section className="c-sec guide-sources">
-              <h2>How we can stand behind this page</h2>
+              <h2>{es ? "Por qué podemos respaldar esta página" : "How we can stand behind this page"}</h2>
               <ul className="small">{g.substantiation.map((s, i) => <li key={i}>{s}</li>)}</ul>
-              {g.sources.length > 0 && <><h3>Sources</h3><ul className="small">{g.sources.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul></>}
+              {g.sources.length > 0 && <><h3>{es ? "Fuentes" : "Sources"}</h3><ul className="small">{g.sources.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul></>}
             </section>
             <div className="guide-author-box">
               <div className="gab-avatar">{g.author.name.charAt(0)}</div>
               <div>
-                <p className="gab-label">Written by</p>
+                <p className="gab-label">{es ? "Escrito por" : "Written by"}</p>
                 <b className="gab-name">{g.author.name}</b>
                 <p className="gab-role">{g.author.role}</p>
                 <p className="small">{g.author.bio}</p>
@@ -275,7 +288,7 @@ export function GuidePage() {
                 <>
                   <div className="gab-avatar gab-reviewer">{g.reviewedBy.name.charAt(0)}</div>
                   <div>
-                    <p className="gab-label">Reviewed by</p>
+                    <p className="gab-label">{es ? "Revisado por" : "Reviewed by"}</p>
                     <b className="gab-name">{g.reviewedBy.name}</b>
                     <p className="gab-role">{g.reviewedBy.role}</p>
                     <p className="small">{g.reviewedBy.bio}</p>
@@ -285,7 +298,7 @@ export function GuidePage() {
             </div>
             {relatedGuides(g).length > 0 && (
               <section className="c-sec">
-                <h2>Read next</h2>
+                <h2>{es ? "Leer a continuación" : "Read next"}</h2>
                 <div className="guide-grid reveal-stagger">{relatedGuides(g).map((r) => <Link key={r.slug} to={`/guides/${r.slug}`} className="card guide-card"><h3>{r.title}</h3><p className="small">{r.summary}</p></Link>)}</div>
               </section>
             )}
@@ -301,6 +314,8 @@ export function GuidePage() {
 // ------------------------------------------------------------------ states
 export function StatesIndex() {
   const m = PAGE_META.states;
+  const { lang } = useApp();
+  const es = lang === "es";
   useMeta(m.title, m.description, "/states");
   const all = allStateProfiles();
   const open = all.filter((s) => s.open), closed = all.filter((s) => !s.open);
@@ -308,19 +323,19 @@ export function StatesIndex() {
     <div className="state-grid reveal-stagger">{list.map((s) => (
       <Link key={s.code} to={`/states/${s.code.toLowerCase()}`} className={"card state-card" + (s.open ? "" : " closed")}>
         <b>{s.name}</b>
-        <span className="small">{s.open ? `${s.providers.length} partner${s.providers.length === 1 ? "" : "s"} · fee ${feeCapLabel(s)}` : "No partner on our panel"}</span>
+        <span className="small">{s.open ? `${s.providers.length} ${es ? (s.providers.length === 1 ? "socio" : "socios") : (s.providers.length === 1 ? "partner" : "partners")} · ${es ? "tarifa" : "fee"} ${feeCapLabel(s)}` : (es ? "Sin socio en nuestro panel" : "No partner on our panel")}</span>
       </Link>
     ))}</div>
   );
   return (
     <SiteLayout>
       <article className="page doc content wide">
-        <p className="s-eyebrow">By state</p>
+        <p className="s-eyebrow">{es ? "Por estado" : "By state"}</p>
         <h1>{m.title}</h1>
         <p className="lede">{m.description}</p>
         <EnglishOnly />
-        <section className="c-sec"><h2>Where a licensed partner is available ({open.length})</h2><Grid list={open} /></section>
-        <section className="c-sec"><h2>Where we have nothing to offer ({closed.length})</h2><p className="small">We say so here rather than collecting your details. Each page still explains your state's rules.</p><Grid list={closed} /></section>
+        <section className="c-sec"><h2>{es ? `Donde hay un socio con licencia disponible (${open.length})` : `Where a licensed partner is available (${open.length})`}</h2><Grid list={open} /></section>
+        <section className="c-sec"><h2>{es ? `Donde no tenemos nada que ofrecer (${closed.length})` : `Where we have nothing to offer (${closed.length})`}</h2><p className="small">{es ? "Lo decimos aquí en lugar de recopilar tus datos. Cada página sigue explicando las reglas de tu estado." : "We say so here rather than collecting your details. Each page still explains your state's rules."}</p><Grid list={closed} /></section>
         <FAQ items={STATES_FAQS} />
       </article>
     </SiteLayout>
@@ -329,6 +344,8 @@ export function StatesIndex() {
 
 export function StatePage() {
   const { code } = useParams();
+  const { lang } = useApp();
+  const es = lang === "es";
   const p = stateProfile(String(code || "").toUpperCase());
   useMeta(p ? `Debt settlement in ${p.name}` : "Not found", p ? `Whether a licensed partner serves ${p.name}, the fee cap, the limitation period on credit card debt and what a judgment can reach in ${p.name}.` : "", p ? `/states/${p.code.toLowerCase()}` : null);
   if (!p) return <NotFound />;
@@ -342,45 +359,45 @@ export function StatePage() {
   return (
     <SiteLayout>
       <article className="page doc content">
-        <nav className="crumbs"><Link to="/states">States</Link> / <span>{name}</span></nav>
-        <div className="row-wrap"><h1>Debt settlement in {name}</h1><span className={"chip " + (open ? "c-good" : "c-warn")}>{open ? "Partner available" : "Not available"}</span></div>
+        <nav className="crumbs"><Link to="/states">{es ? "Estados" : "States"}</Link> / <span>{name}</span></nav>
+        <div className="row-wrap"><h1>{es ? `Liquidación de deudas en ${name}` : `Debt settlement in ${name}`}</h1><span className={"chip " + (open ? "c-good" : "c-warn")}>{open ? (es ? "Socio disponible" : "Partner available") : (es ? "No disponible" : "Not available")}</span></div>
         <EnglishOnly />
         {open ? (
-          <div className="note note-info"><p>At least one provider on our panel is licensed to contract with a {name} resident. The fee is <b>{feeCapLabel(p)}</b>, charged on the debt you enroll rather than on anything a negotiation achieves. Nothing is payable until a debt has been settled, you have agreed to it and you have paid on it.</p></div>
+          <div className="note note-info"><p>{es ? `Al menos un proveedor de nuestro panel tiene licencia para contratar con un residente de ${name}. La tarifa es ` : `At least one provider on our panel is licensed to contract with a ${name} resident. The fee is `}<b>{feeCapLabel(p)}</b>{es ? `, cobrada sobre la deuda que inscribes. Nada es pagadero hasta que se liquide una deuda, la hayas aceptado y hayas hecho un pago.` : `, charged on the debt you enroll rather than on anything a negotiation achieves. Nothing is payable until a debt has been settled, you have agreed to it and you have paid on it.`}</p></div>
         ) : (
-          <div className="note note-stop"><b>There is no program here for you</b><p>No provider on our panel holds the licence or registration required to offer a settlement program to a {name} resident. We tell you that here rather than collecting your details.</p>{facts.closedNote && <p>{facts.closedNote}</p>}<p>The rest of this page still applies to you.</p></div>
+          <div className="note note-stop"><b>{es ? "No hay ningún programa aquí para ti" : "There is no program here for you"}</b><p>{es ? `Ningún proveedor de nuestro panel tiene la licencia o registro requerido para ofrecer un programa de liquidación a un residente de ${name}. Te lo decimos aquí en lugar de recopilar tus datos.` : `No provider on our panel holds the licence or registration required to offer a settlement program to a ${name} resident. We tell you that here rather than collecting your details.`}</p>{facts.closedNote && <p>{facts.closedNote}</p>}<p>{es ? "El resto de esta página sigue siendo relevante para ti." : "The rest of this page still applies to you."}</p></div>
         )}
         <section className="c-sec">
-          <h2>What {name} law means for you</h2>
+          <h2>{es ? `Lo que la ley de ${name} significa para ti` : `What ${name} law means for you`}</h2>
           <figure className="tbl"><table><tbody>
-            <tr><th scope="row">Licensed partner on our panel</th><td>{open ? `Yes (${providers.length})` : "No"}</td></tr>
-            <tr><th scope="row">Statutory fee cap</th><td>{feeCapLabel(p)}</td></tr>
-            <tr><th scope="row">Limitation period on an unpaid card</th><td>About {facts.solYears} years{facts.solNote ? ` — ${facts.solNote}` : ""}</td></tr>
-            <tr><th scope="row">Wage garnishment after judgment</th><td><b>{GARNISHMENT_LABEL[facts.wageGarnishment]}</b>. {facts.garnishmentNote}</td></tr>
-            <tr><th scope="row">Where a collection suit is heard</th><td>Typically the {facts.court}.</td></tr>
-            <tr><th scope="row">Who to check a licence with</th><td>{facts.regulator}</td></tr>
+            <tr><th scope="row">{es ? "Socio con licencia en nuestro panel" : "Licensed partner on our panel"}</th><td>{open ? `${es ? "Sí" : "Yes"} (${providers.length})` : "No"}</td></tr>
+            <tr><th scope="row">{es ? "Límite de tarifa legal" : "Statutory fee cap"}</th><td>{feeCapLabel(p)}</td></tr>
+            <tr><th scope="row">{es ? "Período de prescripción en una tarjeta impagada" : "Limitation period on an unpaid card"}</th><td>{es ? "Aproximadamente" : "About"} {facts.solYears} {es ? "años" : "years"}{facts.solNote ? ` — ${facts.solNote}` : ""}</td></tr>
+            <tr><th scope="row">{es ? "Embargo de salario tras sentencia" : "Wage garnishment after judgment"}</th><td><b>{GARNISHMENT_LABEL[facts.wageGarnishment]}</b>. {facts.garnishmentNote}</td></tr>
+            <tr><th scope="row">{es ? "Dónde se tramita una demanda de cobro" : "Where a collection suit is heard"}</th><td>{es ? "Normalmente en" : "Typically the"} {facts.court}.</td></tr>
+            <tr><th scope="row">{es ? "Con quién verificar una licencia" : "Who to check a licence with"}</th><td>{facts.regulator}</td></tr>
           </tbody></table></figure>
           <p>{facts.context}</p>
           <div className="note note-warn"><p>{STATE_LAW_CAVEAT}</p></div>
         </section>
         <section className="c-sec">
-          <h2>What that adds up to</h2>
+          <h2>{es ? "En resumen" : "What that adds up to"}</h2>
           <ul>
-            <li><b>Lawsuit exposure.</b> {garn}</li>
-            <li><b>Old debts.</b> At about {facts.solYears} years, {name} sits {sol}. In most states a partial payment or a written acknowledgement restarts the clock, so check the date of last activity before making a goodwill payment on an old account.</li>
+            <li><b>{es ? "Exposición a demandas." : "Lawsuit exposure."}</b> {garn}</li>
+            <li><b>{es ? "Deudas antiguas." : "Old debts."}</b> {es ? `Con aproximadamente ${facts.solYears} años, ${name} está ${sol}. En la mayoría de los estados un pago parcial o un reconocimiento escrito reinicia el reloj, así que verifica la fecha de última actividad antes de hacer un pago de buena voluntad en una cuenta antigua.` : `At about ${facts.solYears} years, ${name} sits ${sol}. In most states a partial payment or a written acknowledgement restarts the clock, so check the date of last activity before making a goodwill payment on an old account.`}</li>
           </ul>
         </section>
         {open && (
           <section className="c-sec">
-            <h2>Partners licensed in {name}</h2>
-            <figure className="tbl"><table><thead><tr><th>Provider (your counterparty)</th><th>Account administrator</th><th className="r">Fee you'd pay</th></tr></thead>
+            <h2>{es ? `Socios con licencia en ${name}` : `Partners licensed in ${name}`}</h2>
+            <figure className="tbl"><table><thead><tr><th>{es ? "Proveedor (tu contraparte)" : "Provider (your counterparty)"}</th><th>{es ? "Administrador de cuenta" : "Account administrator"}</th><th className="r">{es ? "Tarifa que pagarías" : "Fee you'd pay"}</th></tr></thead>
               <tbody>{providers.map(({ provider, feePct }) => <tr key={provider.id}><td>{provider.legalName}</td><td>{provider.administrator}</td><td className="r">{Math.round(feePct * 100)}%</td></tr>)}</tbody></table></figure>
           </section>
         )}
         <FAQ items={buildStateFaqs(p)} />
         <Posture />
       </article>
-      {open ? <CTA /> : <CTA title="Your other options" sub="Nonprofit credit counselling, a consolidation loan or a bankruptcy attorney may fit better." />}
+      {open ? <CTA /> : <CTA title={es ? "Tus otras opciones" : "Your other options"} sub={es ? "Un consejero de crédito sin fines de lucro, un préstamo de consolidación o un abogado de quiebras puede ser una mejor opción." : "Nonprofit credit counselling, a consolidation loan or a bankruptcy attorney may fit better."} />}
     </SiteLayout>
   );
 }
