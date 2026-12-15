@@ -500,7 +500,7 @@ export default function Home() {
             <ul className="cost-list">
               {x.cList.map((t) => <li key={t}>{t}</li>)}
             </ul>
-            <p className="cost-note">{x.cNote}</p>
+            {x.cNote && <p className="cost-note">{x.cNote}</p>}
           </div>
           <div className="cost-qual">
             <h3>{x.qTitle}</h3>
