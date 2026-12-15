@@ -238,7 +238,7 @@ function Consents({ p }) {
 }
 
 S[3] = (p) => {
-  const { lead, lang } = p;
+  const { lead, lang, act } = p;
   const es = lang === "es";
   const name = lead.first ? `, ${lead.first}` : "";
   return (
@@ -266,11 +266,19 @@ S[3] = (p) => {
           {es ? "Lunes–Viernes, 8am–6pm PT" : "Monday–Friday, 8am–6pm PT"}
         </p>
       </div>
-      <p style={{ fontSize: "13px", color: "var(--on-deep-soft, rgba(255,255,255,0.5))" }}>
+      <p style={{ fontSize: "13px", color: "var(--on-deep-soft, rgba(255,255,255,0.5))", marginBottom: "20px" }}>
         {es
           ? "También puedes visitar debtify.com para más información."
           : "You can also visit debtify.com for more information."}
       </p>
+      <button
+        type="button"
+        className="ghost back-btn"
+        style={{ fontSize: "14px", opacity: 0.6 }}
+        onClick={() => act.restart()}
+      >
+        {es ? "← Iniciar nueva solicitud" : "← Start a new application"}
+      </button>
     </div>
   );
 };
