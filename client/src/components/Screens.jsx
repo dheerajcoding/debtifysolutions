@@ -238,48 +238,33 @@ function Consents({ p }) {
 }
 
 S[3] = (p) => {
-  const { lead, lang, act } = p;
-  const es = lang === "es";
-  const name = lead.first ? `, ${lead.first}` : "";
+  const { x, ui, setUi, act, lead } = p;
+  const f = ui.form;
+  const on = (k, m) => (v) => setUi((u) => ({ form: { ...u.form, [k]: m ? m(v) : v }, fieldErrs: { ...u.fieldErrs, [k]: null } }));
   return (
-    <div style={{ textAlign: "center", padding: "32px 16px", maxWidth: "520px", margin: "0 auto" }}>
-      <div style={{ fontSize: "48px", marginBottom: "16px" }}>✅</div>
-      <h1 style={{ marginBottom: "12px" }}>
-        {es ? `¡Gracias${name}!` : `Thank you${name}!`}
-      </h1>
-      <p style={{ marginBottom: "24px", color: "var(--on-deep-soft, rgba(255,255,255,0.7))" }}>
-        {es
-          ? "Hemos recibido tus datos. Un especialista de Debtify te contactará pronto para hablar sobre tus opciones."
-          : "We've got your details. A Debtify specialist will reach out to you soon to discuss your options."}
-      </p>
-      <div className="card" style={{ textAlign: "left", marginBottom: "24px" }}>
-        <p style={{ marginBottom: "8px", fontWeight: "600" }}>
-          {es ? "¿Necesitas ayuda ahora?" : "Need help now?"}
-        </p>
-        <p style={{ marginBottom: "4px" }}>
-          {es ? "Llámanos directamente:" : "Call us directly:"}
-        </p>
-        <a href="tel:6194883957" style={{ fontSize: "22px", fontWeight: "700", color: "var(--accent, #3ecfb2)", textDecoration: "none", display: "block", marginBottom: "4px" }}>
-          (619) 488-3957
-        </a>
-        <p style={{ fontSize: "13px", color: "var(--on-deep-soft, rgba(255,255,255,0.55))" }}>
-          {es ? "Lunes–Viernes, 8am–6pm PT" : "Monday–Friday, 8am–6pm PT"}
-        </p>
-      </div>
-      <p style={{ fontSize: "13px", color: "var(--on-deep-soft, rgba(255,255,255,0.5))", marginBottom: "20px" }}>
-        {es
-          ? "También puedes visitar debtify.com para más información."
-          : "You can also visit debtify.com for more information."}
-      </p>
-      <button
-        type="button"
-        className="ghost back-btn"
-        style={{ fontSize: "14px", opacity: 0.6 }}
-        onClick={() => act.restart()}
-      >
-        {es ? "← Iniciar nueva solicitud" : "← Start a new application"}
-      </button>
-    </div>
+    <>
+      <GuideTip step={3} {...p} />
+      <h1>{x.v3h}</h1>
+      <p className="sub">{x.v3sub}</p>
+      <OtpCard p={p} />
+      {lead.phoneVerified && (ui.stage >= 0 ? <Stages p={p} /> : (
+        <>
+          <div className="grid2">
+            <Field label={x.dob} type="date" autoComplete="bday" value={f.dob} onChange={on("dob")} error={fe(ui, "dob")} max={new Date(Date.now() - 18 * 365.25 * 864e5).toISOString().slice(0, 10)} />
+            <Field label={x.ssnL} hint={x.ssnHint} type="password" inputMode="numeric" autoComplete="off" value={maskSsn(f.ssn)} onChange={on("ssn", maskSsn)} error={fe(ui, "ssn")} placeholder="123-45-6789" />
+          </div>
+          <Field label={x.a1} autoComplete="address-line1" value={f.address} onChange={on("address")} error={fe(ui, "address")} />
+          <div className="grid2">
+            <Field label={x.city} autoComplete="address-level2" value={f.city} onChange={on("city")} error={fe(ui, "city")} />
+            <Field label={x.zip} inputMode="numeric" autoComplete="postal-code" value={f.zip} onChange={on("zip", (v) => digits(v).slice(0, 5))} error={fe(ui, "zip")} />
+          </div>
+          <p className="small">{x.stateLine(lead.state).split(".")[0]}.</p>
+          <p className="secure">🔒 {x.v3secure}</p>
+          <Consents p={p} />
+          <Actions ui={ui} x={x} onMain={act.s3} label={x.find} />
+        </>
+      ))}
+    </>
   );
 };
 
