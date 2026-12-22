@@ -34,10 +34,10 @@ export default function Apply() {
         </div>
       </header>
       <div className="apwrap">
-        <StageProgress step={step} />
+        {step !== 3 && <StageProgress step={step} />}
         {!leadLoaded ? <p className="center pad"><Spinner /></p> : <Flow />}
-        {step > 1 && step < 10 && <p className="saved-note">✓ {x.saved}</p>}
-        {step < 10 && (
+        {step > 1 && step < 10 && step !== 3 && <p className="saved-note">✓ {x.saved}</p>}
+        {step < 10 && step !== 3 && (
           <p className="flow-trust">
             <span>🔒 {lang === "es" ? "Encriptado" : "Encrypted"}</span>
             <span>💾 {lang === "es" ? "Se guarda a medida que avanzas" : "Save as you go"}</span>

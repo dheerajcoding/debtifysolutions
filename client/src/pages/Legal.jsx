@@ -128,7 +128,7 @@ export function Privacy() {
       <p>Nuestro servicio es para adultos. No recopilamos a sabiendas información de personas menores de 18 años, y la consulta se detiene si nos indicas que eres menor. Si descubrimos que tenemos dicha información, la eliminamos.</p>
 
       <h2>16. Cookies y análisis</h2>
-      <p>No usamos cookies para publicidad ni medición. Solo usamos las necesarias para que el sitio funcione y para mantener tu solicitud abierta. Si esto cambia, describiremos aquí qué se usa, qué recopila y cómo excluirte.</p>
+      <p>Siempre usamos las cookies y el almacenamiento del navegador necesarios para que el sitio funcione y para mantener tu solicitud abierta. Usamos cookies de medición solo si las aceptas en el aviso de cookies. Si las aceptas, usamos Google Analytics para entender cómo se usa el sitio. Recopila las páginas que ves, los botones que usas, el paso al que llegas en la consulta, el rango de deuda que eliges, tu idioma, tu dispositivo y navegador, y tu ubicación aproximada. No enviamos a Google tu nombre, correo electrónico, teléfono, número de Seguro Social ni nada de tu informe crediticio. No usamos cookies para publicidad. Puedes rechazarlas, o cambiar tu decisión en cualquier momento, en “Cookies” al final del sitio. Rechazarlas no afecta tu solicitud.</p>
 
       <h2>17. Cambios a esta política</h2>
       <p>Publicaremos cambios aquí con una nueva fecha y número de versión. Si un cambio es significativo, te lo informaremos por correo antes de que entre en vigor.</p>
@@ -237,7 +237,7 @@ export function Privacy() {
       <p>Our service is for adults. We do not knowingly collect information from anyone under 18, and the check stops if you tell us you are under 18. If we learn we hold such information, we delete it.</p>
 
       <h2>16. Cookies and analytics</h2>
-      <p>We do not use cookies for advertising or measurement. We use only what is needed to make the site work and to keep your application open. If this changes, we will describe here what is used, what it collects, and how to opt out.</p>
+      <p>We always use the cookies and browser storage needed to make the site work and to keep your application open. We use measurement cookies only if you accept them in the cookie notice. If you accept, we use Google Analytics to understand how the site is used. It collects the pages you view, the buttons you use, the step you reach in the check, the debt range you choose, your language, your device and browser, and your approximate location. We do not send Google your name, email address, phone number, Social Security number or anything from your credit report. We do not use cookies for advertising. You can decline, or change your choice at any time using “Cookie settings” at the bottom of the site. Declining does not affect your application.</p>
 
       <h2>17. Changes to this policy</h2>
       <p>We will post changes here with a new date and version number. If a change is significant, we will tell you by email before it takes effect.</p>

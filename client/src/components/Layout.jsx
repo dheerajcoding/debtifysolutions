@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "../context/AppContext.jsx";
 import { SITE } from "../lib/copy.js";
@@ -31,6 +32,7 @@ export function Header() {
           <Link to="/#how">{a.nav.how}</Link>
           <Link to="/#security">{lang === "es" ? "Seguridad" : "Why trust us"}</Link>
           <Link to="/#faq">{lang === "es" ? "Guías" : "Guides"}</Link>
+          <Link to="/debt-math">{lang === "es" ? "Calculadora" : "Debt Math"}</Link>
         </nav>
         <div className="right">
           {BRAND.supportPhone && <a className="navlink hide-sm hdr-phone" href={`tel:${BRAND.supportPhone.replace(/[^+\d]/g, "")}`}>☎ {BRAND.supportPhone}</a>}
@@ -67,6 +69,7 @@ export function Footer() {
             <Link to="/#security">{es ? "Seguridad" : "Why trust us"}</Link>
             <Link to="/states">{es ? "Tu estado" : "Debt relief in your state"}</Link>
             <Link to="/#faq">{es ? "Guías" : "Guides"}</Link>
+            <Link to="/debt-math">{es ? "Calculadora" : "Debt Math"}</Link>
             <Link to="/apply">{a.nav.start}</Link>
           </nav>
           <nav className="foot-col" aria-label={x.footLegalH}>
@@ -96,17 +99,31 @@ export function Footer() {
   );
 }
 
-function MobileCta() {
+// A full-width bar on phones; on larger screens a pill that travels down the right side with the
+// scrollbar (hidden at the very top and bottom, where the header and footer have their own button).
+function FloatingCta() {
   const { lang, lead } = useApp();
+  const [show, setShow] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      ref.current?.style.setProperty("--p", max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+      setShow(window.scrollY > 80 && window.scrollY < max - 160);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+  }, []);
   const outcome = lead && (lead.outcome || "in_progress");
   // Once someone is enrolled, pushing "check my options" is wrong — hide the bar.
   if (outcome && outcome !== "in_progress") return null;
-  const inProgress = outcome === "in_progress";
-  const label = inProgress ? (lang === "es" ? "Continuar donde quedaste" : "Continue where you left off") : SITE[lang].cta;
+  const label = SITE[lang].cta;
   const sub = lang === "es" ? "Unos 5 min · consulta suave · sin obligación" : "~5 min · soft check · no obligation";
   return (
-    <div className="mobile-cta" role="region" aria-label={label}>
-      <Link className="s-btn" to="/apply">{label}</Link>
+    <div ref={ref} className={"mobile-cta" + (show ? " show" : "")} role="region" aria-label={label}>
+      <Link className="s-btn" data-cta="cta_float" to="/apply">{label}</Link>
       <p className="mc-sub">{sub}</p>
     </div>
   );
@@ -120,7 +137,7 @@ export function SiteLayout({ children }) {
       <Header />
       <main id="main">{children}</main>
       <Footer />
-      <MobileCta />
+      <FloatingCta />
       <div className="site-chat"><Chat /></div>
     </>
   );

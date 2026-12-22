@@ -1,4 +1,5 @@
 // All consumer-facing copy in English and Spanish (drafts for counsel + native-speaker review).
+import { BRAND } from "@shared/config/brand.js";
 import { usd } from "./format.js";
 
 export const T = {
@@ -22,7 +23,7 @@ export const T = {
     h11: "A quick welcome call", covers: "Covers: your deposit, fee and length · the risks · your right to cancel.", callMe: "Call me now", humanMsg: "Thanks. A member of our team will call you within one business day to finish up.",
     h12: n => `You're enrolled, ${n}.`, first: "First deposit", on: d => `on ${d}`, next: "What happens next", nextL: n => [`${n} emails your welcome pack.`, "We text you 3 days before each of your first two deposits.", "Your first settlement usually comes once your account has built up."],
     restart: "Start over",
-    chatHi: "Hi, I'm your automated guide! Ask me anything about costs, credit, timing, or what happens next.", typeQ: "Type your question", send: "Send", person: "Talk to a debt counsellor", personOk: "Thanks. A debt counsellor will call you during US business hours.", close: "Close", notSure: "I'm not sure about that one. Tap \"Talk to a debt counsellor\" and someone will call you during US business hours.",
+    chatHi: "Hi, I'm Jay, your automated guide! Ask me anything about costs, credit, timing, or what happens next.", typeQ: "Type your question", send: "Send", person: "Talk to a debt counsellor", personOk: "Thanks. A debt counsellor will call you during US business hours.", close: "Close", notSure: "I'm not sure about that one. Tap \"Talk to a debt counsellor\" or call us at " + BRAND.supportPhone + ".", personCall: "You can reach a debt counsellor at " + BRAND.supportPhone + ".",
   },
   es: { step: "Paso", of: "de", steps: ["", "Revisión de deudas", "Tu situación", "Identidad y permisos", "Tus deudas", "Presupuesto", "Tu programa", "Costos y plazos", "Riesgos y repaso", "Depósitos", "Firma", "Llamada de bienvenida", "Bienvenida"],
     cont: "Continuar", guideRole: "Jay · guía automatizada", listen: "Escuchar", why: "Por qué preguntamos", ask: "Pregúntale a Jay", clear: "Está claro", simpler: "Explicar más simple", plain: "En palabras simples:", wasClear: "¿Quedó claro?",
@@ -44,7 +45,7 @@ export const T = {
     h11: "Una breve llamada de bienvenida", covers: "Cubre: tu depósito, tarifa y duración · los riesgos · tu derecho a cancelar.", callMe: "Llámame ahora", humanMsg: "Gracias. Una persona de nuestro equipo te llamará dentro de un día hábil para terminar.",
     h12: n => `¡Ya estás inscrito, ${n}!`, first: "Primer depósito", on: d => `el ${d}`, next: "Lo que sigue", nextL: n => [`${n} te enviará por correo tu paquete de bienvenida.`, "Te enviaremos un mensaje 3 días antes de cada uno de tus dos primeros depósitos.", "Tu primera liquidación suele llegar cuando tu cuenta haya crecido lo suficiente."],
     restart: "Empezar de nuevo",
-    chatHi: "¡Hola, soy your automated guide! Pregúntame lo que quieras sobre costos, crédito, plazos o lo que sigue.", typeQ: "Escribe tu pregunta", send: "Enviar", person: "Hablar con una persona", personOk: "Gracias. Una persona te llamará en horario hábil de EE. UU.", close: "Cerrar", notSure: "No estoy seguro de eso. Toca \"Hablar con una persona\" y alguien te llamará en horario hábil de EE. UU.",
+    chatHi: "¡Hola, soy Jay, tu guía automatizado! Pregúntame lo que quieras sobre costos, crédito, plazos o lo que sigue.", typeQ: "Escribe tu pregunta", send: "Enviar", person: "Hablar con una persona", personOk: "Gracias. Una persona te llamará en horario hábil de EE. UU.", close: "Cerrar", notSure: "No estoy seguro de eso. Toca \"Hablar con una persona\" o llámanos al " + BRAND.supportPhone + ".", personCall: "Puedes hablar con una persona llamando al " + BRAND.supportPhone + ".",
   },
 };
 
@@ -229,7 +230,7 @@ export const SITE = {
       ["Often a fit when", "You're behind or close to it, with $10k+ unsecured debt", "Your credit and income are still strong", "You can repay in full at a lower rate", "Talk to a bankruptcy attorney"]],
     cmpNote: "General information, not financial or legal advice. If Debtify's partners aren't a fit, we'll tell you and point you to a nonprofit credit counselor.",
     riskE: "The honest part", riskH: "Know the downsides before you start",
-    tourE: "See inside", tourH: "Every screen, before you start", tourP: "This is exactly what you'll see. your automated guide explains each step, every cost and risk has a picture, and you can switch to Spanish at any time.",
+    tourE: "See inside", tourH: "Every screen, before you start", tourP: "This is exactly what you'll see. Your automated guide explains each step, every cost and risk has a picture, and you can switch to Spanish at any time.",
     statesE: "Where it's available", statesH: "Programs available in these states", statesP: "Not listed? Our partner programs can't enroll you there yet. A nonprofit credit counselor may be able to help.",
     faqE: "Guides", faqH: "Your guide to debt relief",
     faq: [["Is debt settlement a loan?", "No — you're not borrowing anything. You save into an account in your own name, and a licensed company negotiates with your creditors to settle each debt for less than the full balance, if they agree."],
@@ -249,14 +250,14 @@ export const SITE = {
       ["Is debt settlement available in my state?", "Not everywhere — the rules differ state by state. Tell us where you live in the first 30 seconds of the check and we'll say straight away."],
       ["What if I miss a deposit?", "Tell your program company as early as you can. A missed deposit slows your settlements down, and repeated ones can end the program. Dates and amounts can usually be changed."],
       ["Do you sell my information?", "Only with your permission. There's an optional box during the check — never ticked for you — that lets partner companies contact you, and they may pay us for the introduction. Leaving it unticked changes nothing about your program. Withdraw any time at help@godebtify.com."]],
-    guide: { kicker: "Automated guide", name: "Jay", blurb: "your automated guide explains every question before you answer it, in plain English or Spanish. Ask why any of it is needed, at any point?" },
-    trustbar: [["⏱", "~5 minutes", "Just a few questions to check your eligibility"], ["🔒", "Soft check only", "Looking at your options does not affects your credit score"], ["🧭", "Help at every step", "your automated guide walks you through each screen"], ["📜", "Licensed where required", "Your program is run by a licensed partner company"], ["💵", "Free to check", "No obligation to see your options, and your exact obligation is shown before you sign"], ["🌎", "English and Spanish", "Every screen, every disclosure and the welcome call"]],
+    guide: { kicker: "Automated guide", name: "Jay", blurb: "Your automated guide explains every question before you answer it, in plain English or Spanish. Ask why any of it is needed, at any point?" },
+    trustbar: [["⏱", "~5 minutes", "Just a few questions to check your eligibility"], ["🔒", "Soft check only", "Looking at your options does not affect your credit score"], ["🧭", "Help at every step", "Your automated guide walks you through each screen"], ["📜", "Licensed where required", "Your program is run by a licensed partner company"], ["💵", "Free to check", "No obligation to see your options, and your exact obligation is shown before you sign"], ["🌎", "English and Spanish", "Every screen, every disclosure and the welcome call"]],
     helpE: "You're never on your own", helpH: "We walk you through every step",
     helpP: "Most people start this feeling anxious and unsure. That's exactly why your automated guide is there on every screen — explaining what each question is for, what happens next, and what it means for you. No jargon, no pressure, and no decision until you're ready.",
     helpSteps: [
       ["Tell us what you owe", "Three quick taps. No credit check and no personal details yet — just enough to see if settlement could fit."],
       ["See your real numbers", "A soft check finds your debts for you. You see an honest estimate — your deposit, your fee, your timeline — before anything is decided."],
-      ["your automated guide answers as you go", "Stuck on a question? Tap \"Ask your automated guide\" on any screen. Every cost and every risk is explained in plain words, in English or Spanish."],
+      ["Your automated guide answers as you go", "Stuck on a question? Tap \"Ask Jay\" on any screen. Every cost and every risk is explained in plain words, in English or Spanish."],
       ["You decide, you stay in control", "Nothing is charged until a debt is actually settled, and you can pause or leave at any time. Your money stays in an account in your own name."],
     ],
     secE: "Before you start", secH: "Four things that are true whatever you decide",
@@ -266,7 +267,7 @@ export const SITE = {
       ["scale", "The provider named before you sign, not after", ""],
       ["exit", "One recorded call before your program starts — to check you understood, not to sell you", ""],
     ],
-    peopleCap: "You're not doing this alone. your automated guide walks you through every step.",
+    peopleCap: "You're not doing this alone. Your automated guide walks you through every step.",
     endReassure: ["your automated guide explains each step before you answer", "Nothing is charged until you decide to enroll", "Leave any time — no penalty from Debtify"],
     endH: "Ready to see your options?", endP: "Free to check, no obligation. You decide. Debt settlement isn't available in every state — we'll tell you in the first 30 seconds.",
     legal: "Debtify, Inc. is a technology platform, not a debt settlement provider. We help you check eligibility for, and enrol in, debt settlement programs provided by licensed partner companies, who contract with you directly. We are not a lender, law firm, credit counselling agency or credit repair organization. We do not negotiate with creditors, and we do not give legal or tax advice.\n\nDebt settlement is not available in every state. Creditors are not obliged to negotiate, and a program may end with debts unsettled. Results vary and are not guaranteed. A settlement program will lower your credit score, creditors may continue collection and may sue you, balances may grow while you save, and forgiven debt may be taxable. Read all program materials before you enrol.\n\nProgram fees are a percentage of enrolled debt, capped by state law where applicable, and are charged only after a debt has been settled and you have made a payment on that settlement.\n\nDebtify is paid by partner companies when a customer enrols.",
@@ -314,7 +315,7 @@ export const SITE = {
     knowE: "Antes de empezar", knowH: "Cinco cosas que debes esperar de cualquier programa de liquidación", knowLink: "Lee las divulgaciones completas →",
     cta2: "Cómo funciona", chips: ["Consulta suave no afecta tu puntaje", "Ver tus opciones", "Socios con licencia al alcance de tu mano", "inglés y español"],
     bandQ: "¿Cuánto debes más o menos?", bandSub: "Tarjetas de crédito, préstamos personales y facturas médicas — no tu hipoteca ni tu préstamo de auto.",
-    bandMeta: "gratis  consulta suave de crédito · Sin datos personales aún",
+    bandMeta: "Consulta suave de crédito gratis · Sin datos personales aún",
     bands: [["Menos de $7,500", "lt_7500"], ["$7,500–$15,000", "7500_15000"], ["$15,000–$25,000", "15000_25000"], ["$25,000–$50,000", "25000_50000"], ["Más de $50,000", "gt_50000"]],
     phoneNote: "Pruebas: los datos de ejemplo ya están llenos para que avances directo. No se verifica ni se guarda nada real.",
     howE: "Cómo funciona", howH: "Cuatro pasos hacia adelante. Tú tienes el control.", howGo: "Cuatro pasos hacia adelante", howRest: "Tú tienes el control.",

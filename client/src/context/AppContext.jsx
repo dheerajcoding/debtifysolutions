@@ -119,7 +119,7 @@ export function AppProvider({ children }) {
   // exactly this, and send the hash back so the server can prove what was shown.
   useEffect(() => {
     if (registry[lang]) return;
-    api.registry(lang).then((r) => setRegistry((g) => ({ ...g, [lang]: r }))).catch(() => {});
+    api.registry(lang).then((r) => setRegistry((g) => ({ ...g, [lang]: r }))).catch(() => setTimeout(() => setRegistry((g) => ({ ...g })), 3000));
   }, [lang, registry]);
 
   useEffect(() => {
@@ -217,14 +217,16 @@ export function AppProvider({ children }) {
   );
   const askPerson = useCallback(async () => {
     const cur = refs.current.lead;
-    if (cur) {
+    let saved = false;
+    if (cur && cur.step > 2) {
       try {
         const r = await api.person(cur.leadId);
         addEvents(r.events);
         setLead(r.lead);
+        saved = true;
       } catch {}
     }
-    setChat((c) => ({ ...c, open: true, msgs: [...c.msgs, ["a", T[refs.current.lang].personOk]] }));
+    setChat((c) => ({ ...c, open: true, msgs: [...c.msgs, ["a", T[refs.current.lang][saved ? "personOk" : "personCall"]]] }));
   }, [addEvents]);
 
   const value = useMemo(

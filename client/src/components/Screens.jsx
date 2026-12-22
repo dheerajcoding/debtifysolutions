@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { BRAND } from "@shared/config/brand.js";
 import { Link } from "react-router-dom";
 import { DECL, QUIZ } from "../lib/copy.js";
 import { G } from "../lib/flowCopy.js";
@@ -237,7 +238,39 @@ function Consents({ p }) {
   );
 }
 
-S[3] = (p) => {
+// The credit check behind the identity step is simulated (server/src/services/vendors.js), so
+// customers finish here. Only the staff demo continues to the identity step.
+S[3] = (p) => (p.demo ? identityStep(p) : thankYou(p));
+
+function thankYou({ lead, lang, act }) {
+  const es = lang === "es";
+  const name = lead.first ? `, ${lead.first}` : "";
+  return (
+    <div style={{ textAlign: "center", padding: "32px 16px", maxWidth: "520px", margin: "0 auto" }}>
+      <div style={{ fontSize: "48px", marginBottom: "16px" }} aria-hidden="true">✅</div>
+      <h1 style={{ marginBottom: "12px" }}>{es ? `¡Gracias${name}!` : `Thank you${name}!`}</h1>
+      <p style={{ marginBottom: "24px", color: "var(--soft)" }}>
+        {es
+          ? "Hemos recibido tus datos. Un especialista de Debtify te contactará pronto para hablar sobre tus opciones."
+          : "We've got your details. A Debtify specialist will reach out to you soon to discuss your options."}
+      </p>
+      <div className="card" style={{ textAlign: "left", marginBottom: "24px" }}>
+        <p style={{ marginBottom: "8px", fontWeight: "600" }}>{es ? "¿Necesitas ayuda ahora?" : "Need help now?"}</p>
+        <p style={{ marginBottom: "4px" }}>{es ? "Llámanos directamente:" : "Call us directly:"}</p>
+        <a href={`tel:${BRAND.supportPhone.replace(/[^+\d]/g, "")}`} style={{ fontSize: "22px", fontWeight: "700", color: "var(--accent)", textDecoration: "none", display: "block", marginBottom: "4px" }}>{BRAND.supportPhone}</a>
+        <p style={{ fontSize: "13px", color: "var(--soft)" }}>{es ? "Lunes–Viernes, 8am–6pm PT" : "Monday–Friday, 8am–6pm PT"}</p>
+      </div>
+      <p style={{ fontSize: "13px", color: "var(--soft)", marginBottom: "20px" }}>
+        {es ? "También puedes visitar godebtify.com para más información." : "You can also visit godebtify.com for more information."}
+      </p>
+      <button type="button" className="ghost back-btn" style={{ fontSize: "14px" }} onClick={() => act.restart()}>
+        {es ? "← Iniciar nueva solicitud" : "← Start a new application"}
+      </button>
+    </div>
+  );
+}
+
+function identityStep(p) {
   const { x, ui, setUi, act, lead } = p;
   const f = ui.form;
   const on = (k, m) => (v) => setUi((u) => ({ form: { ...u.form, [k]: m ? m(v) : v }, fieldErrs: { ...u.fieldErrs, [k]: null } }));
@@ -266,7 +299,7 @@ S[3] = (p) => {
       ))}
     </>
   );
-};
+}
 
 // ======================================================================= 4
 S[4] = (p) => {

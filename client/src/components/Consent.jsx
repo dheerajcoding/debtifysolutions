@@ -61,7 +61,8 @@ export default function Consent() {
   }, [enabled, choice, pathname]);
 
   if (!enabled || choice) return null;
-  const pick = (v) => { write(v); setChoice(v); };
+  // Trackers can't be unloaded, so changing to "decline" reloads the page without them.
+  const pick = (v) => { write(v); if (v === "denied" && loaded) location.reload(); else setChoice(v); };
   return (
     <div className="cookie-bar" role="region" aria-label={es ? "Aviso de cookies" : "Cookie notice"}>
       <p>

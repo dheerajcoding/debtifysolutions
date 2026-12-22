@@ -428,6 +428,7 @@ export default function Home() {
                 <Html as="span" className="jn-ic" html={HOW_ICONS[i]} />
                 <h3>{h}</h3>
                 <p>{x.howShort[i]}</p>
+                {i === 0 && <Link className="jn-link" data-cta="cta_how_step1" to="/apply" aria-label={`${h}: ${x.cta}`} onClick={() => window.gtag?.("event", "cta_click", { cta_placement: "cta_how_step1" })} />}
               </div>
             </li>
           ))}

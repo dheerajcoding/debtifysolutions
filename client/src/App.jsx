@@ -9,6 +9,7 @@ import Home from "./pages/Home.jsx";
 // Only the homepage ships in the first download; every other page loads when it is opened.
 const part = (load, key) => lazy(() => load().then((m) => ({ default: key ? m[key] : m.default })));
 const Apply = part(() => import("./pages/Apply.jsx"));
+const DebtMath = part(() => import("./pages/DebtMath.jsx"));
 const DevOutbox = part(() => import("./pages/Auth.jsx"), "DevOutbox");
 const Forgot = part(() => import("./pages/Auth.jsx"), "Forgot");
 const Login = part(() => import("./pages/Auth.jsx"), "Login");
@@ -81,6 +82,7 @@ export default function App() {
         <Route path="/portal" element={<Navigate to="/dashboard" replace />} />
         <Route path="/how-it-works" element={<Navigate to="/#how" replace />} />
         <Route path="/alternatives" element={<Navigate to="/" replace />} />
+        <Route path="/debt-math" element={<DebtMath />} />
         <Route path="/guides" element={<GuidesIndex />} />
         <Route path="/guides/:slug" element={<GuidePage />} />
         <Route path="/states" element={<Navigate to="/" replace />} />

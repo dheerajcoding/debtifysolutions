@@ -45,7 +45,7 @@ let n = 0;
 async function contact(c, id, extra = {}) {
   n++;
   const email = `u${n}@example.com`;
-  const r = await c.call("POST", `/leads/${id}/contact`, { first: "Maria", last: "Lopez", email, phone: extra.phone || "5125550142", terms: true });
+  const r = await c.call("POST", `/leads/${id}/contact`, { first: "Maria", last: "Lopez", email, phone: extra.phone || `512555${1000 + n}`, terms: true });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.equal(r.body.lead.step, 3);
   return email;
@@ -190,6 +190,25 @@ test("TCPA: STOP reply suppresses the number and OTP refuses to text it", async 
   const id = r1.body.lead.leadId;
   await c.call("POST", `/leads/${id}/contact`, { first: "Sam", last: "Reed", email: "stop@example.com", phone: "5125550188", terms: true });
   assert.equal((await c.call("POST", `/leads/${id}/otp/send`)).body.code, "SUPPRESSED");
+});
+
+test("chat: every suggested question gets an on-topic answer in both languages", async () => {
+  const { answer } = await import("../services/chat.js");
+  const ask = async (lang, content) => (await answer({ messages: [{ role: "user", content }], lang })).reply;
+  const cases = [
+    ["en", "What debts can I include?", /Credit cards/], ["en", "Is this a loan?", /isn't a loan/], ["en", "How does debt settlement work?", /You save each month/],
+    ["en", "Are these savings guaranteed?", /estimates/], ["en", "Will this hurt my credit?", /soft inquiry/], ["en", "Why do you need my SSN?", /never stored/],
+    ["en", "Why can't I include my car loan?", /car loans/], ["en", "What if I miss a deposit?", /missed deposit/], ["en", "When do I pay the fee?", /No fee is charged/],
+    ["en", "Who is the company?", /licensed partner/], ["en", "Will creditors stop calling?", /can keep calling/], ["en", "What if I get sued?", /can sue/],
+    ["en", "Can I cancel after signing?", /cancel any time/], ["en", "Can I change the date later?", /Dates and amounts/], ["en", "Can I talk to a debt counsellor instead?", /Tap "Talk to a debt counsellor"/],
+    ["es", "¿Qué deudas puedo incluir?", /tarjetas/], ["es", "¿Esto es un préstamo?", /no es un préstamo/], ["es", "¿Cómo funciona la liquidación de deudas?", /Ahorras cada mes/],
+    ["es", "¿Los ahorros están garantizados?", /estimaciones/], ["es", "¿Esto afecta mi crédito?", /consulta suave/], ["es", "¿Por qué necesitan mi Seguro Social?", /nunca se guarda/],
+    ["es", "¿Por qué no puedo incluir mi préstamo de auto?", /préstamos de auto/], ["es", "¿Qué pasa si me falta un depósito?", /depósito perdido/], ["es", "¿Cuándo pago la tarifa?", /No se cobra/],
+    ["es", "¿Quién es la empresa?", /empresa asociada/], ["es", "¿Los acreedores dejarán de llamar?", /seguir llamando/], ["es", "¿Qué pasa si me demandan?", /demandarte/],
+    ["es", "¿Puedo cancelar después de firmar?", /cancelar cuando quieras/], ["es", "¿Puedo cambiar la fecha después?", /fechas y los montos/], ["es", "¿Puedo hablar con un asesor de deudas?", /Toca "Hablar con una persona"/],
+    ["en", "I can’t go on", /988/], ["es", "ya no puedo más", /988/],
+  ];
+  for (const [lang, q, re] of cases) assert.match(await ask(lang, q), re, q);
 });
 
 test("access control + SEO files", async () => {
