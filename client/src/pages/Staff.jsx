@@ -12,6 +12,7 @@ import Library from "./Library.jsx";
 import { Applications, Log } from "./staff/Applications.jsx";
 import { AccessLog, Consents, Disclosures, Dropoffs, Providers, Suppression } from "./staff/Records.jsx";
 import States from "./staff/States.jsx";
+import Traffic from "./staff/Traffic.jsx";
 import { PageHeader } from "./staff/ui.jsx";
 
 function DemoApp() {
@@ -97,7 +98,7 @@ function DemoGuide() {
 }
 
 const SECTIONS = [
-  ["Operate", [["dashboard", "Dashboard"], ["apps", "Applications"], ["dropoffs", "Drop-offs"]]],
+  ["Operate", [["dashboard", "Dashboard"], ["traffic", "Website traffic"], ["apps", "Applications"], ["dropoffs", "Drop-offs"]]],
   ["Compliance", [["consents", "Consent records"], ["disclosures", "Disclosure registry"], ["suppression", "Suppression"], ["access", "Access log", "admin"]]],
   ["Configuration", [["states", "Served states", "admin"], ["providers", "Providers"], ["users", "Users", "admin"]]],
   ["Demo", [["demo", "Demo app"], ["library", "Explainer library"], ["guide", "How to demo"]]],
@@ -146,6 +147,7 @@ export default function Staff() {
         </nav>
         <main className="adm-main">
           {sec === "dashboard" && <Admin go={go} />}
+          {sec === "traffic" && <Traffic />}
           {sec === "apps" && <Applications openId={fileId} setOpenId={(id) => go("apps", id)} />}
           {sec === "consents" && <Consents openFile={openFile} />}
           {sec === "disclosures" && <Disclosures />}

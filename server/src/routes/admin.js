@@ -16,6 +16,7 @@ import { isRevocation, suppress } from "../compliance/suppression.js";
 import { QUIZ_ANSWERS } from "../data/quiz.js";
 import { finishEnrollment, publicLead } from "./leads.js";
 import { currentPanel, savePanel } from "../services/panel.js";
+import { RANGES, dayIn, traffic } from "../services/ga.js";
 
 const router = Router();
 router.use(requireRole("staff", "admin"));
@@ -40,6 +41,19 @@ router.get(
       recent: real.slice(0, 20).map((s) => ({ leadId: s.leadId, source: s.source, first: s.first, lang: s.lang, state: s.state, maxStep: s.maxStep, stepName: STEP_NAMES[furthestOf(s)], outcome: outcomeOf(s), status: s.status, label: s.dropReason ? reasonLabel(s.dropReason) : outcomeOf(s), feeStatus: s.feeStatus, createdAt: s.createdAt })),
       rulesetVersions: RULESET_VERSIONS, explorationSlice: EXPLORATION_SLICE,
     });
+  })
+);
+
+// ---------- website traffic (Google Analytics) ----------
+router.get(
+  "/traffic",
+  ah(async (req, res) => {
+    const days = RANGES.includes(Number(req.query.days)) ? Number(req.query.days) : 7;
+    const t = await traffic(days);
+    if (!t.since) return res.json(t);
+    // Contact forms come from our own records, so they include visitors who declined cookies.
+    const leads = await db.leads.list({ source: "web" }, { limit: 10000, omit: ["events"] });
+    res.json({ ...t, formsSubmitted: leads.filter((l) => l.email && dayIn(t.timeZone, new Date(l.createdAt)) >= t.since).length });
   })
 );
 

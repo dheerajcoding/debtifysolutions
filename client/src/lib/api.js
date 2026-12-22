@@ -54,6 +54,7 @@ export const api = {
   deleteMe: (confirm) => req("DELETE", "/me", { confirm }),
   // staff
   stats: (samples) => req("GET", `/admin/stats?samples=${samples ? 1 : 0}`),
+  traffic: (days) => req("GET", `/admin/traffic?days=${days}`),
   adminLeads: (f = {}) => req("GET", `/admin/leads?${new URLSearchParams(f)}`),
   adminLead: (id) => req("GET", `/admin/leads/${id}`),
   editLead: (id, patch) => req("PATCH", `/admin/leads/${id}`, patch),
